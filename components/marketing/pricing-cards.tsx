@@ -1,12 +1,9 @@
-import Link from "next/link";
 import { Check } from "lucide-react";
 import { TIERS, COMPARISON_PRICE } from "@/lib/config";
 import { Reveal } from "./reveal";
+import { CheckoutButton } from "./checkout-button";
 
-export function PricingCards({ ctaHrefBasis = "/pricing", ctaHrefPremium = "/pricing" }: {
-  ctaHrefBasis?: string;
-  ctaHrefPremium?: string;
-} = {}) {
+export function PricingCards() {
   return (
     <div className="grid md:grid-cols-2 gap-6 md:gap-8">
       <Reveal>
@@ -30,12 +27,11 @@ export function PricingCards({ ctaHrefBasis = "/pricing", ctaHrefPremium = "/pri
               </li>
             ))}
           </ul>
-          <Link
-            href={ctaHrefBasis}
-            className="mt-10 inline-flex justify-center items-center px-6 py-3.5 rounded-full bg-foreground text-background font-medium hover:bg-foreground/90 transition-colors"
-          >
-            Toegang krijgen
-          </Link>
+          <div className="mt-10">
+            <CheckoutButton productKey="tier_basis" variant="dark">
+              Toegang krijgen
+            </CheckoutButton>
+          </div>
         </article>
       </Reveal>
 
@@ -61,12 +57,11 @@ export function PricingCards({ ctaHrefBasis = "/pricing", ctaHrefPremium = "/pri
               </li>
             ))}
           </ul>
-          <Link
-            href={ctaHrefPremium}
-            className="mt-10 inline-flex justify-center items-center px-6 py-3.5 rounded-full bg-primary text-primary-foreground font-medium hover:bg-primary/90 transition-colors"
-          >
-            Premium toegang
-          </Link>
+          <div className="mt-10">
+            <CheckoutButton productKey="tier_premium" variant="primary">
+              Premium toegang
+            </CheckoutButton>
+          </div>
         </article>
       </Reveal>
     </div>
