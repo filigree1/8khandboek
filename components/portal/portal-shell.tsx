@@ -2,15 +2,25 @@
 
 import { Sidebar } from "./sidebar";
 import { MobileTopbar } from "./mobile-topbar";
+import { ChatWidget } from "./chat-widget";
 import { logoutAction } from "@/app/(auth)/actions";
+
+interface QuotaInfo {
+  lifetimeRemaining: number;
+  dailyRemaining: number;
+  dailyCap: number;
+  totalLimit: number;
+}
 
 export function PortalShell({
   tier,
   email,
+  quota,
   children,
 }: {
   tier: "basis" | "premium" | null;
   email: string;
+  quota: QuotaInfo;
   children: React.ReactNode;
 }) {
   async function handleLogout() {
@@ -24,6 +34,7 @@ export function PortalShell({
         <MobileTopbar tier={tier} email={email} onLogout={handleLogout} />
         <main className="flex-1 p-6 md:p-10 lg:p-14">{children}</main>
       </div>
+      <ChatWidget initialQuota={quota} />
     </div>
   );
 }
