@@ -3,6 +3,7 @@ import { ProbleemSection } from "@/components/marketing/probleem-section";
 import { PijlersSection } from "@/components/marketing/pijlers-section";
 import { StatementSection } from "@/components/marketing/statement-section";
 import { TijdslijnSection } from "@/components/marketing/tijdslijn-section";
+import { FinalCta } from "@/components/marketing/final-cta";
 import { Container } from "@/components/marketing/container";
 import { Section, Eyebrow, SectionHeadline } from "@/components/marketing/section";
 import { Reveal } from "@/components/marketing/reveal";
@@ -72,6 +73,8 @@ export default function LandingPage() {
           </Reveal>
         </Container>
       </Section>
+
+      <FinalCta />
     </>
   );
 }
