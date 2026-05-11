@@ -24,6 +24,12 @@ export const metadata: Metadata = {
     locale: "nl_NL",
     siteName: "Het €8K Handboek",
   },
+  twitter: {
+    card: "summary_large_image",
+    title: "Het €8K Handboek",
+    description:
+      "Wat ik leerde nadat mijn bedrijf op €5M waardering failliet ging. Voor €297.",
+  },
 };
 
 export default function RootLayout({

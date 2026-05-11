@@ -79,6 +79,24 @@ export function purchaseConfirmationEmail({
   };
 }
 
+export function newsletterWelcomeEmail({ email }: { email: string }) {
+  const html = wrap(
+    "Welkom bij de nieuwsbrief",
+    `
+    <h1 style="font-size: 24px; font-weight: 600; letter-spacing: -0.02em; margin: 0 0 24px;">Welkom, ${email}</h1>
+    <p>Je staat op de lijst. Ik schrijf aan een groter project: een boek over wat ondernemers niet vertellen. Wat goed gaat en wat niet.</p>
+    <p>Je hoort van mij wanneer er iets concreet is — geen wekelijkse mailing, geen marketing-loop. Eerlijke updates, op het moment dat ze er zijn.</p>
+    <p style="margin-top: 24px;">Heb je nu al een vraag of opmerking? Beantwoord deze mail. Hij komt direct bij me terecht.</p>
+    <p style="margin-top: 32px;">Andre</p>
+  `,
+  );
+  return {
+    subject: "Welkom bij de nieuwsbrief — Het €8K Handboek",
+    html,
+    text: `Welkom bij de nieuwsbrief van Het €8K Handboek. Je hoort van mij wanneer er iets concreet is. Vraag tussendoor? Beantwoord deze mail. — Andre`,
+  };
+}
+
 export function passwordResetEmail({ resetUrl }: { resetUrl: string }) {
   const html = wrap(
     "Wachtwoord resetten",

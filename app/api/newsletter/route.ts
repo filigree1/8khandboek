@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
+import { sendEmail } from "@/lib/resend/send";
+import { newsletterWelcomeEmail } from "@/lib/resend/templates";
 
 const SubscribeSchema = z.object({
   email: z.string().email().max(254),
@@ -20,18 +22,28 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "invalid_email" }, { status: 400 });
   }
 
+  const email = parsed.data.email.toLowerCase().trim();
+  const source = parsed.data.source ?? "footer";
+
   const supabase = await createClient();
   const { error } = await supabase
     .from("newsletter_subscribers")
-    .insert({
-      email: parsed.data.email.toLowerCase().trim(),
-      source: parsed.data.source ?? "footer",
-    });
+    .insert({ email, source });
 
-  // Duplicate (unique constraint) is not an error from the user's perspective.
-  if (error && !error.message?.toLowerCase().includes("duplicate")) {
+  const isDuplicate = !!error?.message?.toLowerCase().includes("duplicate");
+  if (error && !isDuplicate) {
     return NextResponse.json({ error: "save_failed" }, { status: 500 });
   }
 
-  return NextResponse.json({ ok: true });
+  // Best-effort welcome email — only on first signup, never blocks the response.
+  if (!isDuplicate) {
+    try {
+      const { subject, html, text } = newsletterWelcomeEmail({ email });
+      await sendEmail({ to: email, subject, html, text });
+    } catch (err) {
+      console.error("[newsletter] welcome email failed", err);
+    }
+  }
+
+  return NextResponse.json({ ok: true, duplicate: isDuplicate });
 }
