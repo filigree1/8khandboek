@@ -56,7 +56,7 @@ export function PricingCards() {
               </li>
             ))}
           </ul>
-          <div className="mt-12">
+          <div className="mt-12" data-cursor="cta">
             <CheckoutButton productKey="tier_basis" variant="dark">
               Toegang krijgen
             </CheckoutButton>
@@ -96,7 +96,7 @@ export function PricingCards() {
               </li>
             ))}
           </ul>
-          <div className="mt-12">
+          <div className="mt-12" data-cursor="cta">
             <CheckoutButton productKey="tier_premium" variant="primary">
               Premium toegang
             </CheckoutButton>

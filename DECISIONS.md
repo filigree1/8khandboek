@@ -98,3 +98,44 @@ Format: datum, beslissing, waarom.
 
 ### Next.js 16.2.6 (spec zei 14+)
 **Waarom:** create-next-app installeerde latest. Async cookies/headers, React 19. Compatible met onze stack.
+
+---
+
+## 2026-05-11 — Polish pass 1: Phantom-niveau craft
+
+### GSAP + Lenis synced via gsap.ticker
+**Spec zei:** GSAP ScrollTrigger naast Lenis
+**Gekozen:** Lenis bestuurt gsap.ticker (`lenis.raf(time*1000)` in ticker callback) en stuurt `ScrollTrigger.update` op elke scroll
+**Waarom:** Voorkomt conflict tussen Lenis' smooth-scroll RAF-loop en GSAP's eigen ticker. Pinning + scrub werken nu accuraat tijdens Lenis smooth scroll.
+
+### Pinned secties uitgeschakeld op mobile
+**Gekozen:** Hero, Statement, Pijlers, Tijdslijn — allemaal mobile-fallback met natural flow / stacked / vertical
+**Waarom:** Pinning + horizontaal scrubben voelt verwarrend op kleine schermen, kost meer scroll-distance dan content rechtvaardigt, en gaat ten koste van 60fps op mid-range Android. Mobile = simpel.
+
+### Custom cursor alleen op `pointer: fine`
+**Gekozen:** Cursor mount alleen als `(pointer: fine)` true is en `prefers-reduced-motion` false
+**Waarom:** Touchscreens hoeven geen cursor; reduced-motion users krijgen ook geen distractie. Native cursor blijft op inputs (`cursor: text`) zodat typen normaal voelt.
+
+### Pijlers-header: mix-blend-difference voor dual-state kleur
+**Gekozen:** Headline en eyebrow gebruiken `mix-blend-difference text-white` terwijl achtergrond cream → dark scrubt
+**Waarom:** Eén DOM-element dat correct contrast levert op beide bg-kleuren zonder dubbele state of fade-overlap. Pixel-pure Phantom-techniek.
+
+### Nav theme-detection via getComputedStyle luminance
+**Gekozen:** Nav sampelt `elementFromPoint` op y=56, leest `data-theme` attribute met fallback naar luminance van computed background-color
+**Waarom:** Robuust voor dynamic-bg secties (Pijlers shift cream → dark). Geen scroll-coordinate hardcoding nodig; werkt voor iedere section-ordering.
+
+### Newsletter signup: lichte feature, geen email-flow nog
+**Gekozen:** `/api/newsletter` POST → `newsletter_subscribers` table met unieke email. Geen welcome-email, geen Resend audiences sync.
+**Waarom:** MVP: capture intent voor "het boek". Welcome email + audience sync kan later. Public insert RLS policy zodat anonieme bezoekers kunnen subscriben.
+
+### Lucide-react 1.14 mist `Linkedin` icon
+**Gekozen:** Inline SVG glyph in footer
+**Waarom:** Upgraden van lucide breekt bestaande icon-imports door rename naar `lucide-react@latest`. Een enkel inline SVG is goedkoper dan een dep-bump die ander oppervlak raakt.
+
+### Asymmetrische card-hoogtes Pijlers
+**Gekozen:** 480px top, 560px center, 500px bottom — verticaal verschoven via self-start/center/end
+**Waarom:** Phantom-stijl ritme. Cards lijken niet "in een grid"; oog krijgt visuele rust + spanning.
+
+### Hero pinning 220vh op desktop, geen vh op mobile
+**Gekozen:** wrapper `h-auto md:h-[220vh]`, GSAP context skipt pin op mobile
+**Waarom:** Op desktop 220vh = 1.2x extra scroll geeft genoeg ruimte voor scrub timeline (sub-head + CTA reveal + glow drift). Op mobile zou dat 220vh leeg voelen.
