@@ -231,10 +231,13 @@
   }
   html.has-custom-cursor a,
   html.has-custom-cursor button,
-  html.has-custom-cursor [role="button"],
+  html.has-custom-cursor [role="button"] {
+    cursor: none;
+  }
+  /* Text fields keep their native text-caret cursor so typing feels normal. */
   html.has-custom-cursor input,
   html.has-custom-cursor textarea {
-    cursor: none;
+    cursor: text;
   }
   /* For respecting reduced motion */
   @media (prefers-reduced-motion: reduce) {

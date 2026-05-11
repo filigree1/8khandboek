@@ -16,8 +16,19 @@ export function StatementSection() {
 
   useGSAP(
     () => {
-      if (reduceMotion) return;
       if (!wrapperRef.current) return;
+      const isMobile = window.matchMedia("(max-width: 767px)").matches;
+      if (reduceMotion || isMobile) {
+        // Static reveal — no pinning on phones.
+        gsap.to(signatureRef.current, {
+          opacity: 1,
+          y: 0,
+          duration: 0.6,
+          delay: 0.4,
+          ease: "power2.out",
+        });
+        return;
+      }
       gsap.registerPlugin(ScrollTrigger);
 
       const ctx = gsap.context(() => {

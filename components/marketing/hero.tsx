@@ -28,8 +28,21 @@ export function Hero() {
   // Pin the hero and progress its inner content with scroll-scrub.
   useGSAP(
     () => {
-      if (reduceMotion) return;
       if (!wrapperRef.current || !pinTargetRef.current) return;
+      const isMobile = window.matchMedia("(max-width: 767px)").matches;
+
+      // On phones (and reduced-motion users) we don't pin — just reveal the
+      // sub-head + CTAs after the page-load timeline has finished.
+      if (reduceMotion || isMobile) {
+        gsap.to([subheadRef.current, ctaRef.current], {
+          opacity: 1,
+          y: 0,
+          duration: 0.6,
+          delay: 1.8,
+          ease: "power2.out",
+        });
+        return;
+      }
 
       gsap.registerPlugin(ScrollTrigger);
 
@@ -97,12 +110,16 @@ export function Hero() {
   const heroOpacity = useTransform(scroll.scrollYProgress, [0, 0.05], [1, 1]);
 
   return (
-    <div ref={wrapperRef} className="relative" data-theme="dark" style={{ height: "220vh" }}>
+    <div
+      ref={wrapperRef}
+      data-theme="dark"
+      className="relative h-auto md:h-[220vh]"
+    >
       <motion.section
         ref={pinTargetRef}
         style={{ opacity: heroOpacity }}
         data-theme="dark"
-        className="relative h-screen min-h-[640px] w-full overflow-hidden bg-[#0F0F14] text-[#F5EDE3] dark flex items-center pt-24 pb-16"
+        className="relative min-h-screen w-full overflow-hidden bg-[#0F0F14] text-[#F5EDE3] dark flex items-center pt-28 pb-20 md:pt-24 md:pb-16"
       >
         <div
           ref={gradientRef}
