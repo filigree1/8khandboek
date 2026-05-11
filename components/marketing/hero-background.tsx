@@ -4,20 +4,21 @@ import { motion, useScroll, useTransform, useReducedMotion } from "framer-motion
 import { useRef } from "react";
 
 /**
- * Subtle dalende lijn-grafiek als visuele metafoor van financiële val.
- * Abstract, niet illustratief. Faint grid in background, met losse
- * datapunten waar de lijn abrupt daalt (mei 2025, april 2026).
+ * Subtiele dalende lijn-grafiek als visuele metafoor van financiële val.
+ * - Bij page load: lijn tekent zich progressief in.
+ * - Tijdens scroll (pinned hero): de break-punten kloppen door, glow versterkt.
  */
 export function HeroBackground() {
   const ref = useRef<HTMLDivElement>(null);
   const reduceMotion = useReducedMotion();
   const { scrollY } = useScroll();
-  const y = useTransform(scrollY, [0, 600], [0, reduceMotion ? 0 : 50]);
+  const yShift = useTransform(scrollY, [0, 800], [0, reduceMotion ? 0 : 60]);
+  const glowOpacity = useTransform(scrollY, [0, 600], [0.4, 0.9]);
 
   return (
     <motion.div
       ref={ref}
-      style={{ y }}
+      style={{ y: yShift }}
       aria-hidden="true"
       className="absolute inset-0 overflow-hidden pointer-events-none"
     >
@@ -28,14 +29,18 @@ export function HeroBackground() {
       >
         <defs>
           <linearGradient id="lineFade" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stopColor="oklch(0.62 0.16 42)" stopOpacity="0" />
-            <stop offset="30%" stopColor="oklch(0.62 0.16 42)" stopOpacity="0.6" />
-            <stop offset="100%" stopColor="oklch(0.62 0.16 42)" stopOpacity="0.9" />
+            <stop offset="0%" stopColor="#C2410C" stopOpacity="0" />
+            <stop offset="30%" stopColor="#C2410C" stopOpacity="0.5" />
+            <stop offset="100%" stopColor="#E8946A" stopOpacity="0.95" />
           </linearGradient>
           <linearGradient id="gridFade" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="white" stopOpacity="0.05" />
+            <stop offset="0%" stopColor="white" stopOpacity="0.06" />
             <stop offset="100%" stopColor="white" stopOpacity="0" />
           </linearGradient>
+          <radialGradient id="pulseGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor="#C2410C" stopOpacity="0.5" />
+            <stop offset="100%" stopColor="#C2410C" stopOpacity="0" />
+          </radialGradient>
           <pattern
             id="grid"
             x="0"
@@ -48,7 +53,7 @@ export function HeroBackground() {
               d="M 80 0 L 0 0 0 80"
               fill="none"
               stroke="white"
-              strokeOpacity="0.06"
+              strokeOpacity="0.05"
               strokeWidth="1"
             />
           </pattern>
@@ -68,9 +73,9 @@ export function HeroBackground() {
           initial={reduceMotion ? { pathLength: 1 } : { pathLength: 0 }}
           animate={{ pathLength: 1 }}
           transition={{
-            duration: 2.4,
+            duration: 2.6,
             ease: [0.16, 1, 0.3, 1],
-            delay: 0.4,
+            delay: 0.5,
           }}
         />
 
@@ -78,25 +83,40 @@ export function HeroBackground() {
         <motion.circle
           cx="980"
           cy="540"
+          r="60"
+          fill="url(#pulseGlow)"
+          style={{ opacity: glowOpacity }}
+        />
+        <motion.circle
+          cx="980"
+          cy="540"
           r="3"
-          fill="oklch(0.62 0.16 42)"
+          fill="#E8946A"
           initial={reduceMotion ? { opacity: 1 } : { opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: 0.6, delay: 2.2 }}
+          transition={{ duration: 0.6, delay: 2.4 }}
+        />
+
+        <motion.circle
+          cx="1100"
+          cy="740"
+          r="80"
+          fill="url(#pulseGlow)"
+          style={{ opacity: glowOpacity }}
         />
         <motion.circle
           cx="1100"
           cy="740"
           r="4"
-          fill="oklch(0.62 0.16 42)"
+          fill="#E8946A"
           initial={reduceMotion ? { opacity: 1 } : { opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: 0.6, delay: 2.6 }}
+          transition={{ duration: 0.6, delay: 2.8 }}
         />
       </svg>
 
       {/* vignette to fade edges into background */}
-      <div className="absolute inset-0 bg-gradient-to-b from-[oklch(0.18_0.005_280)] via-transparent to-[oklch(0.18_0.005_280)]" />
+      <div className="absolute inset-0 bg-gradient-to-b from-[#0F0F14] via-transparent to-[#0F0F14]" />
     </motion.div>
   );
 }

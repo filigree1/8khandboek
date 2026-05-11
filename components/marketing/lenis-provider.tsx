@@ -2,10 +2,16 @@
 
 import { useEffect } from "react";
 import Lenis from "lenis";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+if (typeof window !== "undefined") {
+  gsap.registerPlugin(ScrollTrigger);
+}
 
 /**
- * Smooth scroll alleen op marketing-pagina's (per DECISIONS.md).
- * Respect prefers-reduced-motion: no-op als user dat instelt.
+ * Smooth scroll via Lenis, with GSAP ScrollTrigger sync.
+ * Respect prefers-reduced-motion: no smooth scroll, plain native behaviour.
  */
 export function LenisProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
@@ -20,15 +26,17 @@ export function LenisProvider({ children }: { children: React.ReactNode }) {
       smoothWheel: true,
     });
 
-    let raf: number;
-    function loop(time: number) {
-      lenis.raf(time);
-      raf = requestAnimationFrame(loop);
+    // Drive ScrollTrigger from Lenis so pinning and scrub work with smooth scroll.
+    lenis.on("scroll", ScrollTrigger.update);
+
+    function tick(time: number) {
+      lenis.raf(time * 1000);
     }
-    raf = requestAnimationFrame(loop);
+    gsap.ticker.add(tick);
+    gsap.ticker.lagSmoothing(0);
 
     return () => {
-      cancelAnimationFrame(raf);
+      gsap.ticker.remove(tick);
       lenis.destroy();
     };
   }, []);
