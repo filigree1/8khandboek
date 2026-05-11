@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { Check } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
 import { useInView } from "react-intersection-observer";
@@ -96,7 +97,28 @@ export function PricingCards() {
               </li>
             ))}
           </ul>
-          <div className="mt-12" data-cursor="cta">
+
+          {/* Trust-element: 60 min met Andre */}
+          <div className="mt-10 flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+            <Image
+              src="/andre.jpg"
+              alt="Andre Smith"
+              width={96}
+              height={96}
+              sizes="48px"
+              className="h-12 w-12 rounded-full object-cover ring-1 ring-[#E8946A]/40"
+            />
+            <div className="text-sm leading-snug">
+              <p className="text-[#F5EDE3] font-medium">
+                60 minuten met Andre
+              </p>
+              <p className="text-[#F5EDE3]/60">
+                Persoonlijke sparring via videocall
+              </p>
+            </div>
+          </div>
+
+          <div className="mt-8" data-cursor="cta">
             <CheckoutButton productKey="tier_premium" variant="primary">
               Premium toegang
             </CheckoutButton>

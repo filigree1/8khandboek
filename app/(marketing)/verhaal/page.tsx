@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Container } from "@/components/marketing/container";
 import { Section, Eyebrow, SectionHeadline } from "@/components/marketing/section";
@@ -52,20 +53,43 @@ const timeline = [
 export default function VerhaalPage() {
   return (
     <>
-      <Section theme="dark" className="pt-32 md:pt-40">
-        <Container>
-          <Reveal>
-            <Eyebrow className="text-white/50">Mijn verhaal</Eyebrow>
-            <SectionHeadline className="text-white">
-              Zes jaar Holoconnects. Eén dag bij de rechtbank.
-            </SectionHeadline>
-            <p className="mt-8 text-lg md:text-xl text-white/70 max-w-2xl leading-relaxed">
-              In juni 2025 dacht ik dat we het gingen redden. We hadden een
-              waardering van €5 miljoen, een term sheet voor €2 miljoen, en een
-              team dat alles deed wat we vroegen. In april 2026 stond ik in de
-              rechtbank met een stapel papier en geen plan B.
-            </p>
-          </Reveal>
+      <Section theme="dark" className="pt-32 md:pt-40 overflow-hidden">
+        <div aria-hidden className="absolute inset-0 bg-radial-amber-soft pointer-events-none" />
+        <Container className="relative">
+          <div className="grid lg:grid-cols-[1fr_460px] gap-12 lg:gap-20 items-center">
+            <Reveal>
+              <Eyebrow className="text-white/50">Mijn verhaal</Eyebrow>
+              <SectionHeadline className="text-white">
+                Zes jaar Holoconnects. Eén dag bij de rechtbank.
+              </SectionHeadline>
+              <p className="mt-8 text-lg md:text-xl text-white/70 max-w-2xl leading-relaxed">
+                In juni 2025 dacht ik dat we het gingen redden. We hadden een
+                waardering van €5 miljoen, een term sheet voor €2 miljoen, en
+                een team dat alles deed wat we vroegen. In april 2026 stond ik
+                in de rechtbank met een stapel papier en geen plan B.
+              </p>
+              <p className="mt-6 text-white/55 text-sm tracking-wide">
+                — Andre Smith, oprichter Holoconnects
+              </p>
+            </Reveal>
+            <Reveal delay={0.15}>
+              <div className="relative mx-auto lg:mx-0 w-[260px] sm:w-[320px] lg:w-full aspect-square">
+                <span
+                  aria-hidden
+                  className="absolute -inset-3 rounded-[2rem] bg-[#C2410C]/20 blur-2xl"
+                />
+                <Image
+                  src="/andre.jpg"
+                  alt="Andre Smith, oprichter Holoconnects"
+                  width={920}
+                  height={920}
+                  priority
+                  sizes="(min-width: 1024px) 460px, (min-width: 640px) 320px, 260px"
+                  className="relative rounded-[1.6rem] object-cover w-full h-full grayscale-[0.15] saturate-[0.92]"
+                />
+              </div>
+            </Reveal>
+          </div>
         </Container>
       </Section>
 

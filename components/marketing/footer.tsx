@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Container } from "./container";
 import { NewsletterForm } from "./newsletter-form";
@@ -109,6 +110,14 @@ export function Footer() {
 
         <div className="mt-20 pt-10 border-t border-white/10 flex flex-col md:flex-row md:items-center justify-between gap-6 text-sm text-[#F5EDE3]/55">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+            <Image
+              src="/andre.jpg"
+              alt=""
+              width={64}
+              height={64}
+              sizes="32px"
+              className="h-8 w-8 rounded-full object-cover ring-1 ring-white/15"
+            />
             <span>© {new Date().getFullYear()} Het €8K Handboek.</span>
             <span aria-hidden>·</span>
             <span>Gemaakt door Andre Smith.</span>
