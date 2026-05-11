@@ -97,10 +97,11 @@ export function Hero() {
   const heroOpacity = useTransform(scroll.scrollYProgress, [0, 0.05], [1, 1]);
 
   return (
-    <div ref={wrapperRef} className="relative" style={{ height: "220vh" }}>
+    <div ref={wrapperRef} className="relative" data-theme="dark" style={{ height: "220vh" }}>
       <motion.section
         ref={pinTargetRef}
         style={{ opacity: heroOpacity }}
+        data-theme="dark"
         className="relative h-screen min-h-[640px] w-full overflow-hidden bg-[#0F0F14] text-[#F5EDE3] dark flex items-center pt-24 pb-16"
       >
         <div
@@ -174,6 +175,7 @@ export function Hero() {
           >
             <Link
               href="/pricing"
+              data-cursor="cta"
               className="group relative inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#C2410C] text-[#F5EDE3] font-medium text-base hover:bg-[#A8370A] transition-colors"
             >
               Toegang krijgen

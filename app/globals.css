@@ -223,6 +223,19 @@
     box-shadow: inset 0 0 60px rgb(194 65 12 / 0.15),
       0 30px 60px -30px rgb(0 0 0 / 0.5);
   }
+  /* Custom cursor mode — hide native cursor on marketing pages while
+     keeping it functional for touch and reduced-motion users. */
+  html.has-custom-cursor,
+  html.has-custom-cursor body {
+    cursor: none;
+  }
+  html.has-custom-cursor a,
+  html.has-custom-cursor button,
+  html.has-custom-cursor [role="button"],
+  html.has-custom-cursor input,
+  html.has-custom-cursor textarea {
+    cursor: none;
+  }
   /* For respecting reduced motion */
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {

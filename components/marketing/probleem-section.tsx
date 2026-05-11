@@ -23,6 +23,7 @@ export function ProbleemSection() {
   return (
     <section
       ref={ref}
+      data-theme="light"
       className="relative w-full bg-[#F8F7F4] text-[#1A1A1F] py-32 md:py-48"
     >
       <Container>
