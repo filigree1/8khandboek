@@ -135,11 +135,22 @@ export async function POST(req: NextRequest) {
 
         controller.close();
       } catch (err) {
-        const msg =
-          err instanceof Error ? err.message : "Onbekende fout bij chat.";
-        controller.enqueue(
-          encoder.encode(`\n\n[Er ging iets mis: ${msg}]`),
-        );
+        const status = (err as { status?: number; statusCode?: number }).status
+          ?? (err as { status?: number; statusCode?: number }).statusCode;
+        const isRateLimit = status === 429;
+        const isServerErr = typeof status === "number" && status >= 500;
+        const friendly = isRateLimit
+          ? "De chat is even druk. Probeer over een minuut opnieuw."
+          : isServerErr
+            ? "De AI is tijdelijk niet bereikbaar. Probeer het zo opnieuw."
+            : "Er ging iets mis. Probeer het opnieuw of stuur Andre een mail.";
+        console.error("[chat] stream error", {
+          userId: ctx.user.id,
+          conversationId,
+          status,
+          err: err instanceof Error ? err.message : String(err),
+        });
+        controller.enqueue(encoder.encode(`\n\n[${friendly}]`));
         controller.close();
       }
     },

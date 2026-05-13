@@ -40,6 +40,13 @@ export async function POST(req: NextRequest) {
   const userId = session.metadata?.user_id || null;
   const email = session.customer_details?.email || session.customer_email;
   if (!productKey || !email) {
+    console.error("[stripe.webhook] missing metadata", {
+      sessionId: session.id,
+      hasProductKey: !!productKey,
+      hasEmail: !!email,
+    });
+    // 400 = permanent — Stripe will not retry. Correct: missing metadata
+    // means our checkout flow was misconfigured; retrying won't help.
     return NextResponse.json({ error: "Missing metadata" }, { status: 400 });
   }
 
@@ -57,15 +64,37 @@ export async function POST(req: NextRequest) {
     },
   );
 
-  await fulfillPurchase({
-    admin,
-    productKey,
-    userId,
-    email,
-    session,
-  });
+  try {
+    await fulfillPurchase({
+      admin,
+      productKey,
+      userId,
+      email,
+      session,
+    });
+  } catch (err) {
+    // 500 → Stripe will retry the webhook with backoff. This is what we
+    // want for transient DB/network errors so we never lose a paid session.
+    console.error("[stripe.webhook] fulfillment failed", {
+      sessionId: session.id,
+      productKey,
+      userId,
+      err: err instanceof Error ? err.message : String(err),
+    });
+    return NextResponse.json({ error: "fulfillment_failed" }, { status: 500 });
+  }
 
   return NextResponse.json({ received: true });
+}
+
+function assertOk<T extends { error: { message: string } | null }>(
+  res: T,
+  step: string,
+): T {
+  if (res.error) {
+    throw new Error(`${step}: ${res.error.message}`);
+  }
+  return res;
 }
 
 async function fulfillPurchase(args: {
@@ -86,26 +115,32 @@ async function fulfillPurchase(args: {
 
   // Tier purchases: idempotently record purchase row.
   if (productKey === "tier_basis" || productKey === "tier_premium") {
-    await admin.from("purchases").upsert(
-      {
-        user_id: userId,
-        product_type: productKey,
-        amount_cents: amountCents,
-        stripe_session_id: stripeSessionId,
-        stripe_payment_intent_id: stripePaymentIntentId,
-        status: "paid",
-      },
-      { onConflict: "stripe_session_id" },
+    assertOk(
+      await admin.from("purchases").upsert(
+        {
+          user_id: userId,
+          product_type: productKey,
+          amount_cents: amountCents,
+          stripe_session_id: stripeSessionId,
+          stripe_payment_intent_id: stripePaymentIntentId,
+          status: "paid",
+        },
+        { onConflict: "stripe_session_id" },
+      ),
+      "purchases.upsert(tier)",
     );
 
     // If a userId is set (account already created), update profile.tier.
     if (userId) {
       const tier = productKey === "tier_premium" ? "premium" : "basis";
       const chatLimit = tier === "premium" ? 500 : 100;
-      await admin
-        .from("profiles")
-        .update({ tier, chat_questions_limit: chatLimit })
-        .eq("id", userId);
+      assertOk(
+        await admin
+          .from("profiles")
+          .update({ tier, chat_questions_limit: chatLimit })
+          .eq("id", userId),
+        "profiles.update(tier)",
+      );
     }
     // Otherwise account is created in /welkom flow; purchase row will be
     // re-linked there by stripe_session_id.
@@ -113,48 +148,72 @@ async function fulfillPurchase(args: {
   }
 
   if (productKey === "tier_upgrade" && userId) {
-    await admin.from("purchases").upsert(
-      {
-        user_id: userId,
-        product_type: "tier_upgrade",
-        amount_cents: amountCents,
-        stripe_session_id: stripeSessionId,
-        stripe_payment_intent_id: stripePaymentIntentId,
-        status: "paid",
-      },
-      { onConflict: "stripe_session_id" },
+    assertOk(
+      await admin.from("purchases").upsert(
+        {
+          user_id: userId,
+          product_type: "tier_upgrade",
+          amount_cents: amountCents,
+          stripe_session_id: stripeSessionId,
+          stripe_payment_intent_id: stripePaymentIntentId,
+          status: "paid",
+        },
+        { onConflict: "stripe_session_id" },
+      ),
+      "purchases.upsert(upgrade)",
     );
-    await admin
-      .from("profiles")
-      .update({ tier: "premium", chat_questions_limit: 500 })
-      .eq("id", userId);
+    assertOk(
+      await admin
+        .from("profiles")
+        .update({ tier: "premium", chat_questions_limit: 500 })
+        .eq("id", userId),
+      "profiles.update(upgrade)",
+    );
     return;
   }
 
   if (productKey.startsWith("chat_bundle_") && userId) {
     const questions = Number(productKey.split("_")[3]);
-    await admin.from("purchases").upsert(
-      {
-        user_id: userId,
-        product_type: "chat_bundle",
-        amount_cents: amountCents,
-        questions_purchased: questions,
-        stripe_session_id: stripeSessionId,
-        stripe_payment_intent_id: stripePaymentIntentId,
-        status: "paid",
-      },
-      { onConflict: "stripe_session_id" },
+    if (!Number.isFinite(questions) || questions <= 0) {
+      throw new Error(`invalid chat_bundle product_key: ${productKey}`);
+    }
+    assertOk(
+      await admin.from("purchases").upsert(
+        {
+          user_id: userId,
+          product_type: "chat_bundle",
+          amount_cents: amountCents,
+          questions_purchased: questions,
+          stripe_session_id: stripeSessionId,
+          stripe_payment_intent_id: stripePaymentIntentId,
+          status: "paid",
+        },
+        { onConflict: "stripe_session_id" },
+      ),
+      "purchases.upsert(bundle)",
     );
     // Increment extra questions
-    const { data: prof } = await admin
+    const { data: prof, error: selErr } = await admin
       .from("profiles")
       .select("chat_extra_questions_purchased")
       .eq("id", userId)
       .single();
+    if (selErr) throw new Error(`profiles.select(extra): ${selErr.message}`);
     const current = (prof?.chat_extra_questions_purchased as number | undefined) ?? 0;
-    await admin
-      .from("profiles")
-      .update({ chat_extra_questions_purchased: current + questions })
-      .eq("id", userId);
+    assertOk(
+      await admin
+        .from("profiles")
+        .update({ chat_extra_questions_purchased: current + questions })
+        .eq("id", userId),
+      "profiles.update(extra)",
+    );
+    return;
   }
+
+  // Unknown product_key — log loudly so we notice misconfigured prices.
+  console.warn("[stripe.webhook] unknown product_key", {
+    productKey,
+    sessionId: stripeSessionId,
+    userId,
+  });
 }
