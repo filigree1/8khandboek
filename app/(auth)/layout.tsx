@@ -11,7 +11,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
           €8K Handboek
         </Link>
       </header>
-      <main className="flex-1 flex items-center justify-center px-6 py-12">
+      <main id="main" className="flex-1 flex items-center justify-center px-6 py-12">
         <div className="w-full max-w-md">{children}</div>
       </main>
       <footer className="px-6 py-8 text-center text-xs text-muted-foreground">

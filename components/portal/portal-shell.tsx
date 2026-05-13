@@ -32,7 +32,7 @@ export function PortalShell({
       <Sidebar tier={tier} email={email} onLogout={handleLogout} />
       <div className="flex-1 flex flex-col min-w-0">
         <MobileTopbar tier={tier} email={email} onLogout={handleLogout} />
-        <main className="flex-1 p-6 md:p-10 lg:p-14">{children}</main>
+        <main id="main" className="flex-1 p-6 md:p-10 lg:p-14">{children}</main>
       </div>
       <ChatWidget initialQuota={quota} />
     </div>

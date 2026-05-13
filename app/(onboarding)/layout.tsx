@@ -15,7 +15,7 @@ export default async function OnboardingLayout({
           €8K Handboek
         </Link>
       </header>
-      <main className="flex-1 px-6 py-8 md:py-16">
+      <main id="main" className="flex-1 px-6 py-8 md:py-16">
         <div className="max-w-2xl mx-auto w-full">{children}</div>
       </main>
     </div>

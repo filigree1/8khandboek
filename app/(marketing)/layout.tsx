@@ -12,7 +12,7 @@ export default function MarketingLayout({
     <LenisProvider>
       <Cursor />
       <Nav />
-      <main className="flex-1">{children}</main>
+      <main id="main" className="flex-1">{children}</main>
       <Footer />
     </LenisProvider>
   );

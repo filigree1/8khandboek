@@ -39,7 +39,15 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="nl" className={`${inter.variable} h-full`}>
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-full focus:bg-foreground focus:text-background focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-primary"
+        >
+          Spring naar inhoud
+        </a>
+        {children}
+      </body>
     </html>
   );
 }

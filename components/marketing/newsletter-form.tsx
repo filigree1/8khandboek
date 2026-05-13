@@ -63,7 +63,7 @@ export function NewsletterForm() {
           }}
           placeholder="je@voorbeeld.nl"
           aria-label="E-mailadres voor nieuwsbrief"
-          className="flex-1 bg-transparent text-white placeholder:text-white/40 outline-none text-base py-2"
+          className="flex-1 bg-transparent text-white placeholder:text-white/40 outline-none focus-visible:ring-2 focus-visible:ring-[#E8946A] focus-visible:ring-offset-0 rounded text-base py-2"
         />
         <button
           type="submit"
