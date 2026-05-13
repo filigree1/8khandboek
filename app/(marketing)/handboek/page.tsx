@@ -9,6 +9,7 @@ export const metadata = {
   title: "Het handboek",
   description:
     "Een preview van wat je krijgt: 18 hoofdstukken, drie pijlers, één gepersonaliseerd programma.",
+  alternates: { canonical: "/handboek" },
 };
 
 function groupByPhase(chapters: Chapter[]) {

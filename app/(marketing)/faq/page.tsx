@@ -6,6 +6,7 @@ import { FaqAccordion } from "@/components/marketing/faq-accordion";
 export const metadata = {
   title: "Veelgestelde vragen",
   description: "De vragen die we het meest krijgen, eerlijk beantwoord.",
+  alternates: { canonical: "/faq" },
 };
 
 export default function FaqPage() {

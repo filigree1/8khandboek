@@ -1,6 +1,11 @@
 import { LegalPage } from "@/components/marketing/legal-page";
 
-export const metadata = { title: "Algemene voorwaarden" };
+export const metadata = {
+  title: "Algemene voorwaarden",
+  description:
+    "Algemene voorwaarden voor Het €8K Handboek — koop, levering, herroeping.",
+  alternates: { canonical: "/algemene-voorwaarden" },
+};
 
 export default function AlgemeneVoorwaardenPage() {
   return (

@@ -9,6 +9,7 @@ export const metadata = {
   title: "Mijn verhaal",
   description:
     "Andre Smith over Holoconnects: van €5M waardering naar faillissement op 15 april 2026. En wat hij leerde.",
+  alternates: { canonical: "/verhaal" },
 };
 
 const timeline = [

@@ -15,6 +15,7 @@ export const metadata = {
   title: "Pricing",
   description:
     "Basis €297 of Premium €797 met persoonlijke sparring. Eenmalig, levenslange toegang.",
+  alternates: { canonical: "/pricing" },
 };
 
 const pricingFaq = FAQS.filter((f) =>

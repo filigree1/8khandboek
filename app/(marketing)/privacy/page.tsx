@@ -1,6 +1,11 @@
 import { LegalPage } from "@/components/marketing/legal-page";
 
-export const metadata = { title: "Privacy" };
+export const metadata = {
+  title: "Privacy",
+  description:
+    "Hoe Het €8K Handboek persoonsgegevens verwerkt — AVG/GDPR-conform, in begrijpelijke taal.",
+  alternates: { canonical: "/privacy" },
+};
 
 export default function PrivacyPage() {
   return (

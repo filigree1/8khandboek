@@ -2,7 +2,12 @@ import { Container } from "@/components/marketing/container";
 import { Section, Eyebrow, SectionHeadline } from "@/components/marketing/section";
 import { Reveal } from "@/components/marketing/reveal";
 
-export const metadata = { title: "Contact" };
+export const metadata = {
+  title: "Contact",
+  description:
+    "Vragen over het handboek, een rekening of partner-mogelijkheid? Stuur Andre een e-mail.",
+  alternates: { canonical: "/contact" },
+};
 
 export default function ContactPage() {
   return (
