@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Container } from "@/components/marketing/container";
 import { Section, Eyebrow, SectionHeadline } from "@/components/marketing/section";
 import { Reveal } from "@/components/marketing/reveal";
+import { JsonLd, articleLd } from "@/components/seo/json-ld";
 import { TIERS, COMPARISON_PRICE } from "@/lib/config";
 
 export const metadata = {
@@ -54,6 +55,16 @@ const timeline = [
 export default function VerhaalPage() {
   return (
     <>
+      <JsonLd
+        data={articleLd({
+          headline: "Zes jaar Holoconnects. Eén dag bij de rechtbank.",
+          description:
+            "Andre Smith over Holoconnects: van €5M waardering naar faillissement op 15 april 2026.",
+          path: "/verhaal",
+          datePublished: "2026-05-01",
+          image: "/andre.jpg",
+        })}
+      />
       <Section theme="dark" className="pt-32 md:pt-40 overflow-hidden">
         <div aria-hidden className="absolute inset-0 bg-radial-amber-soft pointer-events-none" />
         <Container className="relative">

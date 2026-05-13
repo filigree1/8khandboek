@@ -3,6 +3,7 @@ import { Section, Eyebrow, SectionHeadline } from "@/components/marketing/sectio
 import { Reveal } from "@/components/marketing/reveal";
 import { PricingCards } from "@/components/marketing/pricing-cards";
 import { FaqAccordion } from "@/components/marketing/faq-accordion";
+import { JsonLd, productLd } from "@/components/seo/json-ld";
 import { FAQS } from "@/content/faq";
 import {
   TIERS,
@@ -27,6 +28,26 @@ const pricingFaq = FAQS.filter((f) =>
 export default function PricingPage() {
   return (
     <>
+      <JsonLd
+        data={productLd({
+          name: TIERS.basis.name,
+          description:
+            "Toegang tot alle 18 hoofdstukken, intake, planning, tools en chat-bot.",
+          priceEur: TIERS.basis.priceCents / 100,
+          path: "/pricing",
+          sku: "tier_basis",
+        })}
+      />
+      <JsonLd
+        data={productLd({
+          name: TIERS.premium.name,
+          description:
+            "Alles van Basis plus 1-op-1 sparring, 5x meer chat-vragen en email-toegang tot Andre.",
+          priceEur: TIERS.premium.priceCents / 100,
+          path: "/pricing",
+          sku: "tier_premium",
+        })}
+      />
       <Section theme="dark" className="pt-32 md:pt-40">
         <Container>
           <Reveal>

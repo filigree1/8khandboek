@@ -2,6 +2,8 @@ import { Container } from "@/components/marketing/container";
 import { Section, Eyebrow, SectionHeadline } from "@/components/marketing/section";
 import { Reveal } from "@/components/marketing/reveal";
 import { FaqAccordion } from "@/components/marketing/faq-accordion";
+import { JsonLd, faqLd } from "@/components/seo/json-ld";
+import { FAQS } from "@/content/faq";
 
 export const metadata = {
   title: "Veelgestelde vragen",
@@ -12,6 +14,7 @@ export const metadata = {
 export default function FaqPage() {
   return (
     <>
+      <JsonLd data={faqLd(FAQS)} />
       <Section theme="dark" className="pt-32 md:pt-40 pb-16 md:pb-20">
         <Container>
           <Reveal>
