@@ -24,7 +24,7 @@ function variantClasses(v: Variant) {
         sub: "text-[#1A1A1F]/55",
         phase: "text-[#1A1A1F]/55",
         body: "text-[#1A1A1F]/70",
-        accent: "text-[#C2410C]",
+        accent: "text-[#A8370A]",
       };
     case "charcoal":
       return {

@@ -119,7 +119,7 @@ export function Nav() {
           href="/pricing"
           className={cn(
             "hidden md:inline-flex ml-2 px-4 py-1.5 rounded-full text-sm font-medium transition-colors",
-            "bg-[#C2410C] text-[#F5EDE3] hover:bg-[#A8370A]",
+            "bg-[#C2410C] text-white hover:bg-[#A8370A]",
           )}
         >
           Toegang krijgen
@@ -158,7 +158,7 @@ export function Nav() {
             <Link
               href="/pricing"
               onClick={() => setMobileOpen(false)}
-              className="mt-2 inline-flex justify-center px-5 py-2.5 rounded-full bg-[#C2410C] text-[#F5EDE3] font-medium"
+              className="mt-2 inline-flex justify-center px-5 py-2.5 rounded-full bg-[#C2410C] text-white font-medium"
             >
               Toegang krijgen
             </Link>

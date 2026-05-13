@@ -50,7 +50,7 @@ export function FinalCta() {
           <Link
             href="/pricing"
             data-cursor="cta"
-            className="group inline-flex items-center gap-2 px-8 py-4 rounded-full bg-[#C2410C] text-[#F5EDE3] font-medium text-lg hover:bg-[#A8370A] transition-colors shadow-[0_20px_60px_-20px_rgba(194,65,12,0.7)]"
+            className="group inline-flex items-center gap-2 px-8 py-4 rounded-full bg-[#C2410C] text-white font-medium text-lg hover:bg-[#A8370A] transition-colors shadow-[0_20px_60px_-20px_rgba(194,65,12,0.7)]"
           >
             Toegang voor {TIERS.basis.priceDisplay}
             <span aria-hidden className="inline-block transition-transform group-hover:translate-x-1">→</span>

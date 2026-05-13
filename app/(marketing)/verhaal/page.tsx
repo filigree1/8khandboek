@@ -101,22 +101,25 @@ export default function VerhaalPage() {
           </Reveal>
           <ol className="mt-16 space-y-12 md:space-y-16 max-w-3xl">
             {timeline.map((step, i) => (
-              <Reveal key={step.year} delay={i * 0.05}>
-                <li className="grid md:grid-cols-[160px_1fr] gap-4 md:gap-8 border-t border-border pt-8">
-                  <div>
-                    <div className="text-eyebrow text-muted-foreground">
-                      {step.year}
-                    </div>
+              <Reveal
+                key={step.year}
+                as="li"
+                delay={i * 0.05}
+                className="grid md:grid-cols-[160px_1fr] gap-4 md:gap-8 border-t border-border pt-8"
+              >
+                <div>
+                  <div className="text-eyebrow text-muted-foreground">
+                    {step.year}
                   </div>
-                  <div>
-                    <h3 className="text-2xl font-semibold tracking-display">
-                      {step.title}
-                    </h3>
-                    <p className="mt-3 text-lg text-muted-foreground leading-relaxed">
-                      {step.body}
-                    </p>
-                  </div>
-                </li>
+                </div>
+                <div>
+                  <h3 className="text-2xl font-semibold tracking-display">
+                    {step.title}
+                  </h3>
+                  <p className="mt-3 text-lg text-muted-foreground leading-relaxed">
+                    {step.body}
+                  </p>
+                </div>
               </Reveal>
             ))}
           </ol>

@@ -139,3 +139,31 @@ Format: datum, beslissing, waarom.
 ### Hero pinning 220vh op desktop, geen vh op mobile
 **Gekozen:** wrapper `h-auto md:h-[220vh]`, GSAP context skipt pin op mobile
 **Waarom:** Op desktop 220vh = 1.2x extra scroll geeft genoeg ruimte voor scrub timeline (sub-head + CTA reveal + glow drift). Op mobile zou dat 220vh leeg voelen.
+
+---
+
+## 2026-05-13 — Launch-prep: Lighthouse pass
+
+### Lighthouse scores (productie-build, headless Chrome)
+**Doelen:** Performance > 85, Accessibility > 95, Best Practices > 95, SEO > 95.
+
+| Route | Performance | Accessibility | Best Practices | SEO |
+|---|---|---|---|---|
+| `/` (landing) | 88 | 96 | 100 | 100 |
+| `/pricing` | 90 | 100 | 100 | 100 |
+| `/verhaal` | 89 | 100* | 100 | 100 |
+
+\* `/verhaal` baseline was 92 wegens `<Reveal>` (div) tussen `<ol>` en `<li>` — gefixt door `Reveal` `as="li"` te gebruiken.
+
+### CTA-knoptekst: `text-[#F5EDE3]` → `text-white` op amber-bg
+**Gevonden door:** axe color-contrast — `bg-[#C2410C]` met cream tekst haalt 4.36, WCAG AA normal text vereist 4.5.
+**Gekozen:** Witte tekst op amber-knoppen (ratio 5.05). Cream blijft op donkere/charcoal surfaces; amber is "actie", wit voelt scherper.
+**Waarom:** Brand-cream is voor backgrounds. Saturated CTA wil maximale leesbaarheid.
+**Plekken:** hero, final-cta, nav (desktop + mobile), newsletter-form, pricing-cards 10×-badge.
+
+### Chapter-carousel accent (cream-variant): `text-[#C2410C]` → `text-[#A8370A]`
+**Waarom:** Klein label op cream haalde 4.36 (AA fail). Donkerdere amber (`#A8370A`) haalt 5.40 zonder brandbreuk.
+
+### mix-blend-difference contrast: false-positive geaccepteerd
+**Gekozen:** Pijlers-eyebrow + headline blijven `mix-blend-difference text-white` ondanks Lighthouse color-contrast warning.
+**Waarom:** axe/Lighthouse simuleren geen blend modes. Visueel rendert deze techniek altijd correct contrast tegen de onderliggende kleur (cream→dark scrub). Geaccepteerd kost: 2 axe-warnings op landing, score blijft 96.

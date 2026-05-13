@@ -21,7 +21,7 @@ export function PricingCards() {
           initial={reduceMotion ? false : { opacity: 0, scale: 0.6 }}
           animate={inView ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.6 }}
           transition={{ duration: 0.7, delay: 0.4, ease }}
-          className="inline-flex items-center justify-center h-14 w-14 rounded-full bg-[#C2410C] text-[#F5EDE3] text-sm font-bold tracking-tight shadow-[0_8px_30px_rgba(194,65,12,0.35)]"
+          className="inline-flex items-center justify-center h-14 w-14 rounded-full bg-[#C2410C] text-white text-sm font-bold tracking-tight shadow-[0_8px_30px_rgba(194,65,12,0.35)]"
         >
           10×
         </motion.span>

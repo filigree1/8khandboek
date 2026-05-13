@@ -6,6 +6,7 @@ import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import { ADVIESGESPREK_PRICE } from "@/lib/config";
 import { Container } from "./container";
 import { HeroBackground } from "./hero-background";
 
@@ -181,8 +182,9 @@ export function Hero() {
             className="mt-10 md:mt-14 text-lg md:text-xl text-white/65 max-w-2xl leading-relaxed"
             style={reduceMotion ? undefined : { opacity: 0 }}
           >
-            Wij betaalden €8.250 voor begeleiding. Hier is het systeem dat ik
-            daaruit haalde — voor €297.
+            Wij betaalden €8.250 voor begeleiding. Eén adviesgesprek kostte{" "}
+            {ADVIESGESPREK_PRICE}. Het €8K Handboek geeft je voor €297 het
+            volledige systeem.
           </p>
 
           <div
@@ -193,7 +195,7 @@ export function Hero() {
             <Link
               href="/pricing"
               data-cursor="cta"
-              className="group relative inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#C2410C] text-[#F5EDE3] font-medium text-base hover:bg-[#A8370A] transition-colors"
+              className="group relative inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#C2410C] text-white font-medium text-base hover:bg-[#A8370A] transition-colors"
             >
               Toegang krijgen
               <span aria-hidden className="inline-block transition-transform group-hover:translate-x-0.5">→</span>

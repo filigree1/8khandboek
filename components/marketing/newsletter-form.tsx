@@ -73,7 +73,7 @@ export function NewsletterForm() {
             "shrink-0 inline-flex items-center justify-center h-10 w-10 rounded-full transition",
             state === "ok"
               ? "bg-[#E8946A] text-[#1A1A1F]"
-              : "bg-[#C2410C] text-[#F5EDE3] hover:bg-[#A8370A]",
+              : "bg-[#C2410C] text-white hover:bg-[#A8370A]",
             state === "submitting" && "opacity-60 cursor-wait",
           )}
         >
