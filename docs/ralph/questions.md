@@ -2,20 +2,24 @@
 
 Logged during autonomous build of Tools 1-3. Decision noted where I made a defensible default.
 
-## 1. "Drie interactieve tools" in TIERS.basis features
+## 1. "Drie interactieve tools" in TIERS.basis features — DEFERRED
 
-`lib/config.ts:21` lists "Drie interactieve tools" as a basis-tier feature. There are already 3 tools live (cashflow, schulden, route). Adding 3 more makes 6 total. Should the features bullet be updated to "Zes interactieve tools" pre-launch?
+`lib/config.ts:21` lists "Drie interactieve tools" as a basis-tier feature. With the 3 new tools the total becomes 6.
 
-**Default:** I'm not updating `lib/config.ts` from this branch — it's also in your polish-pass-1 diff. Flag for your decision.
+**Resolved (Andre, 2026-05-13 evening):** Update to "Zes interactieve tools", but **niet vanavond** — conflict-risico met polish-pass-1. Doe dit morgen wanneer beide branches naast elkaar zijn.
 
-## 2. Chapter mapping for Pauliana-scanner
+**Status:** deferred to 2026-05-14. Not actioned from this branch.
+
+## 2. Chapter mapping for Pauliana-scanner — RESOLVED
 
 `content/chapters.ts` header comment maps:
-- H12 = activa → Tool 1 Waardeberekening fits
-- H14 = aansprakelijkheid → Tool 3 Aansprakelijkheid-check fits
-- Pauliana-scanner has **no obvious chapter**. H13 (schulden) and H10 (curator-gesprek) are nearest. The pauliana topic is referenced in H14 (aansprakelijkheid) and H11 (administratie).
+- H12 = activa → Tool 1 Waardeberekening
+- H14 = aansprakelijkheid → Tool 3 Aansprakelijkheid-check
+- Pauliana-scanner had no obvious chapter at build time.
 
-**Default:** I'm placing Pauliana-scanner at `/tools/pauliana-scanner` without a `chapter` link. The `/tools` index can list it under "Tools" without chapter-binding. If you want to associate it with a chapter for the "Bij hoofdstuk X" caption, tell me which.
+**Resolved (Andre, 2026-05-13 evening):** Bind to H13 (schulden). Pauliana valt onder schulden-management thematiek. H11 (administratie) is te smal, H14 is al voor Tool 3.
+
+**Status:** actioned in `app/(portal)/tools/page.tsx`. `TOOLS_FACTOR_BASED[1].chapter` is now `"h13"`, so the index card shows "Bij hoofdstuk 13".
 
 ## 3. Branch base — main vs polish-pass-1
 

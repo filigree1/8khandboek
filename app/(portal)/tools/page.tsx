@@ -33,7 +33,7 @@ const TOOLS_FACTOR_BASED = [
     body: "Drie scenario's voor wat je onderneming waard is, plus een richtbod-range voor doorstart.",
   },
   {
-    chapter: null as string | null,
+    chapter: "h13",
     href: "/tools/pauliana-scanner",
     title: "Pauliana-scanner",
     body: "Loop je transacties van de afgelopen periode langs vier factoren — gelieerde partij, tijd, bedrag, soort.",
