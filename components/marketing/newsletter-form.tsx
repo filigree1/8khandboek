@@ -4,6 +4,7 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight, Check } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { track } from "@/lib/analytics/track";
 
 type State = "idle" | "submitting" | "ok" | "error";
 
@@ -29,6 +30,7 @@ export function NewsletterForm() {
         body: JSON.stringify({ email, source: "footer" }),
       });
       if (!res.ok) throw new Error("save_failed");
+      track("Newsletter signup", { source: "footer" });
       setState("ok");
       setMessage("Je bent ingeschreven. Tot in de inbox.");
       setEmail("");

@@ -3,6 +3,7 @@ import { requireAuth } from "@/lib/supabase/profile";
 import { logoutAction } from "@/app/(auth)/actions";
 import { TIERS } from "@/lib/config";
 import { LogoutButton } from "./logout-button";
+import { DeleteAccountButton } from "./delete-account-button";
 
 export const metadata = { title: "Profiel" };
 
@@ -54,8 +55,9 @@ export default async function ProfielPage() {
         </section>
       )}
 
-      <section className="mt-10 pt-10 border-t border-border">
+      <section className="mt-10 pt-10 border-t border-border flex flex-col gap-6">
         <LogoutButton action={logoutAction} />
+        <DeleteAccountButton />
       </section>
     </div>
   );
