@@ -167,3 +167,46 @@ Format: datum, beslissing, waarom.
 ### mix-blend-difference contrast: false-positive geaccepteerd
 **Gekozen:** Pijlers-eyebrow + headline blijven `mix-blend-difference text-white` ondanks Lighthouse color-contrast warning.
 **Waarom:** axe/Lighthouse simuleren geen blend modes. Visueel rendert deze techniek altijd correct contrast tegen de onderliggende kleur (cream→dark scrub). Geaccepteerd kost: 2 axe-warnings op landing, score blijft 96.
+
+---
+
+## 2026-05-13 — Tools 2 + 3: factor-presence model (override eerdere scoring-spec)
+
+Branch `ralph-tools-1-2-3` levert Pauliana-scanner en Aansprakelijkheid-check op met een **factor-presence-only output**, niet de eerder bedachte risico-scoring/radial-gauge. Tool 1 (Waardeberekening) blijft puur financieel en is niet door deze override geraakt.
+
+### Wat is anders dan eerder besloten
+
+**Tool 2 (Pauliana):** géén `laag/medium/hoog`-labels en géén groen/oranje/rood. Per transactie wordt enkel gedetecteerd welke factoren aanwezig zijn (gelieerde partij, dagen tot referentie, bedrag, soort). Geen kwantitatieve weging in V1.
+**Tool 3 (Aansprakelijkheid):** géén 0–100 score, géén radial gauge, géén Top-3-ranking (Top-3 vooronderstelde een score). Resultaat toont per categorie welke factoren `aanwezig` of `onbekend` zijn. `Result`-type bevat zelfs geen score-veld (test forceert dit).
+
+### Versie-evolutie
+
+| Versie | Wanneer | Output |
+|---|---|---|
+| **V1** | Launch 2026-05-25 | Factor-presence only — welke factoren zijn aanwezig + `[LEGAL_PLACEHOLDER]`-context per factor |
+| **V2** | Na advocaat-validatie | Indicatieve weging per factor (door advocaat geverifieerd), nog steeds geen score |
+| **V3** | Na bredere user-validatie | Volledige risico-output met gevalideerde drempels — alleen als V2-data + user-feedback dat rechtvaardigen |
+
+### Waarom
+
+Juridische veiligheid: kwantitatieve claims (een "65% risico") suggereren precisie die de tool op MVP-niveau niet kan waarmaken en die zonder advocaat-review aansprakelijkheidsrisico voor Het €8K Handboek zelf opleveren. Factor-presence is feitelijk juist (de factor is wel/niet aanwezig), eerlijk, en bruikbaar als gespreksvoorbereider met advocaat.
+
+### Validatie-pathway: Optie 1C (expertise + user-feedback combinatie)
+
+Post-launch wordt elke factor gevalideerd via twee kanalen tegelijk: (1) insolventie-advocaat review van placeholder-content en factor-logica, (2) beta-feedback van werkelijke gebruikers via het feedback-widget (Tier 3 tools default ON, zie Task P1.3). Beide signalen bepalen wanneer V2-weging verantwoord is.
+
+### Disclaimer-tier 3 via `<LegalGate>`
+
+Pre-tool modal met verplichte checkbox vóór tool-body rendert. Component: `components/portal/legal-gate.tsx`. Acceptatie wordt opgeslagen per tool in localStorage (sessie-overstijgend, voorkomt herhaalde acceptatie). Bij placeholder-fallback toont gate: "Toelichting wordt binnenkort toegevoegd. Tot die tijd: deze tool geeft signalen voor verdere bespreking met een advocaat, geen juridisch advies."
+
+### UI-patroon: compact dashboard met factor-accordion
+
+Resultaat-view = summary-stat-cards + per-categorie/transactie blokken met `<FactorAccordion>` (native `<details>/<summary>` voor a11y). Per factor: titel, state-pill (aanwezig/onbekend), expandable context-blok met `[LEGAL_PLACEHOLDER]`-content uit `content/legal-factors/{tool}.json`. Geen gauges, charts of percentage-bars in V1.
+
+### Implementatie-referenties
+
+- Calc engines: `lib/tools/{pauliana,aansprakelijkheid}.ts`
+- Tests: 14 + 17 passing via `node --experimental-strip-types --test`
+- JSON-config: `content/legal-factors/{pauliana,aansprakelijkheid}.json` (39 placeholders, Andre vult <24u)
+- UI-componenten: `components/portal/{factor-accordion,legal-gate}.tsx`
+- Tracker: `docs/ralph/legal-placeholders-needed.md`
