@@ -66,20 +66,46 @@ export default function VoorwaardenPage() {
         0800-0113).
       </p>
 
-      <h2>8. Aansprakelijkheid</h2>
+      <h2>8. Tools en berekeningen</h2>
+      <p>
+        De tools binnen het platform (waardeberekening, pauliana-scanner,
+        aansprakelijkheid-check en eventuele toekomstige tools) geven
+        indicaties op basis van jouw invoer. Resultaten zijn geen formeel
+        advies, juridisch oordeel, of waardering. Aan tool-uitkomsten
+        kunnen geen rechten worden ontleend. Voor jouw specifieke
+        situatie: raadpleeg een insolventie-advocaat, fiscalist, of
+        M&amp;A-specialist.
+      </p>
+      <p>
+        De pauliana-scanner en de aansprakelijkheid-check staan in
+        V1-fase: ze detecteren welke factoren in jouw situatie aanwezig
+        zijn, zonder kwantitatieve risico-score, en verwijzen per factor
+        naar juridische context. Voor je deze tools gebruikt vragen we
+        expliciete acceptatie via een checkbox. De juridische teksten
+        worden post-launch gereviseerd door een gespecialiseerd
+        advocaat; tot die tijd dragen ze een placeholder-label.
+      </p>
+      <p>
+        Tool-invoer en -resultaten slaan we per account op zodat je ze
+        later terug kunt vinden of kunt bewerken. Zie{" "}
+        <a href="/privacy">/privacy</a> voor details over verwerking,
+        bewaartermijnen en jouw rechten.
+      </p>
+
+      <h2>9. Aansprakelijkheid</h2>
       <p>
         Het €8K Handboek is niet aansprakelijk voor schade die voortvloeit uit
         het gebruik van het programma of de chatbot. Het maximale verhaalbare
         bedrag is wat je voor het programma hebt betaald.
       </p>
 
-      <h2>9. Wijzigingen</h2>
+      <h2>10. Wijzigingen</h2>
       <p>
         We kunnen deze voorwaarden wijzigen. Materiële wijzigingen
         communiceren we per email minimaal 30 dagen vooraf.
       </p>
 
-      <h2>10. Toepasselijk recht</h2>
+      <h2>11. Toepasselijk recht</h2>
       <p>
         Op deze overeenkomst is Nederlands recht van toepassing. Geschillen
         worden voorgelegd aan de bevoegde rechter in Amsterdam.
