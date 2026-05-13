@@ -53,5 +53,6 @@ export type TierId = keyof typeof TIERS;
 export type Tier = (typeof TIERS)[TierId];
 
 export const COMPARISON_PRICE = "€8.250"; // wat Andre zelf betaalde
+export const ADVIESGESPREK_PRICE = "€375"; // één los adviesgesprek bij gespecialiseerd traject
 export const FAILLISSEMENT_DATE = "15 april 2026";
 export const ANTHROPIC_MONTHLY_BUDGET_EUR = 500;
