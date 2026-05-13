@@ -1,0 +1,113 @@
+{
+  "tool": "pauliana-scanner",
+
+  "preTool": {
+    "title": "Voor je begint — lees dit eerst",
+    "body": "[LEGAL_PLACEHOLDER]",
+    "acceptLabel": "[LEGAL_PLACEHOLDER]",
+    "contentBrief": "Pauliana legal-context introductie. Wat is pauliana (art. 42-47 Fw), wat doet deze tool wel/niet (geen advies, geen verdict, alleen factor-detectie), waarom je een advocaat nodig hebt voor echte beoordeling. Mandatory checkbox-tekst onderaan. Body: ~150-200 woorden, neutrale toon. Checkbox-label: 'Ik begrijp dat dit geen juridisch advies is en dat ik een advocaat raadpleeg voor mijn specifieke situatie' (of vergelijkbaar). Title kan blijven."
+  },
+
+  "postResult": {
+    "disclaimer": {
+      "title": "Wat dit resultaat wel en niet zegt",
+      "body": "[LEGAL_PLACEHOLDER]",
+      "acceptLabel": "Ik begrijp het",
+      "contentBrief": "Tier-3 disclaimer voor pauliana-resultaat. Benoemt dat aanwezigheid van factoren niet automatisch pauliana betekent; dat een curator naar de geheel kijkt; dat een advocaat per transactie moet beoordelen. ~3-5 zinnen. Geen geruststelling, geen alarm — feitelijk."
+    }
+  },
+
+  "factors": {
+    "gelieerde_partij": {
+      "id": "gelieerde_partij",
+      "label": "Gelieerde partij",
+      "context": "[LEGAL_PLACEHOLDER]",
+      "contentBrief": "Uitleg waarom transacties met gelieerde partijen (familie, holdings, mede-bestuurders) extra aandacht krijgen in pauliana-onderzoek. Verwijs naar bewijsvermoeden art. 43 Fw, periode tot 1 jaar voor onverplichte rechtshandelingen, tot 3 jaar specifiek voor gelieerden. Multi-paragraph. Neutrale, informatieve toon.",
+      "suggestedLength": "long",
+      "suggestedTone": "informational"
+    },
+    "tijdspanne_tot_faillissement": {
+      "id": "tijdspanne_tot_faillissement",
+      "label": "Tijdspanne tot faillissement",
+      "context": "[LEGAL_PLACEHOLDER]",
+      "contentBrief": "Hoe de tijd tussen een transactie en de faillissement-uitspraak het pauliana-onderzoek beïnvloedt. Genoem 1-jaars en 3-jaars perspectieven voor verschillende soorten transacties en partijen. Paragraph. Informatief.",
+      "suggestedLength": "medium",
+      "suggestedTone": "informational"
+    },
+    "bedrag": {
+      "id": "bedrag",
+      "label": "Bedrag",
+      "context": "[LEGAL_PLACEHOLDER]",
+      "contentBrief": "Waarom bedrag relevant is voor pauliana — proportionaliteit ten opzichte van de boedel, maar geen vaste drempel. Geen 'boven X euro is verdacht' — pauliana is altijd contextueel. ~2-3 zinnen. Informatief.",
+      "suggestedLength": "short",
+      "suggestedTone": "informational"
+    },
+    "soort_transactie": {
+      "id": "soort_transactie",
+      "label": "Soort transactie",
+      "context": "[LEGAL_PLACEHOLDER]",
+      "contentBrief": "Korte uitleg per categorie (betaling, verrekening, schenking, vooruitbetaling, selectieve betaling, onverplichte rechtshandeling). Welke pauliana-vorm raakt elke categorie (art. 42 vs 47 Fw, faillissementspauliana vs schuldenaarspauliana). Multi-paragraph als nodig.",
+      "suggestedLength": "long",
+      "suggestedTone": "informational"
+    }
+  },
+
+  "gelieerdePartijExplain": {
+    "partner_familie": {
+      "id": "partner_familie",
+      "label": "Partner / familie",
+      "context": "[LEGAL_PLACEHOLDER]",
+      "contentBrief": "Waarom partner en familie wettelijk als gelieerd gelden voor pauliana. Korte zin met verwijzing naar relevante wet (art. 7 Fw / bewijsvermoeden art. 43 Fw).",
+      "suggestedLength": "short",
+      "suggestedTone": "informational"
+    },
+    "holding_bv_eigen": {
+      "id": "holding_bv_eigen",
+      "label": "Eigen holding-BV",
+      "context": "[LEGAL_PLACEHOLDER]",
+      "contentBrief": "Holding-BV in eigen handen geldt als gelieerde partij. Verwijs naar groepsbegrip en bewijsvermoeden.",
+      "suggestedLength": "short",
+      "suggestedTone": "informational"
+    },
+    "eigen_prive_vennootschap": {
+      "id": "eigen_prive_vennootschap",
+      "label": "Eigen privé-vennootschap",
+      "context": "[LEGAL_PLACEHOLDER]",
+      "contentBrief": "Andere vennootschap waar je zelf belang in hebt — telt als gelieerd. Korte uitleg.",
+      "suggestedLength": "short",
+      "suggestedTone": "informational"
+    },
+    "mede_bestuurder": {
+      "id": "mede_bestuurder",
+      "label": "Mede-bestuurder",
+      "context": "[LEGAL_PLACEHOLDER]",
+      "contentBrief": "Transacties met mede-bestuurders krijgen extra aandacht door curator. Korte uitleg.",
+      "suggestedLength": "short",
+      "suggestedTone": "informational"
+    },
+    "werknemer_management": {
+      "id": "werknemer_management",
+      "label": "Werknemer in management",
+      "context": "[LEGAL_PLACEHOLDER]",
+      "contentBrief": "Wanneer een werknemer als gelieerd geldt — typisch managementlaag. Korte uitleg.",
+      "suggestedLength": "short",
+      "suggestedTone": "informational"
+    },
+    "bevriend_ondernemer": {
+      "id": "bevriend_ondernemer",
+      "label": "Bevriende ondernemer (>5 jaar relatie)",
+      "context": "[LEGAL_PLACEHOLDER]",
+      "contentBrief": "Lang-bestaande zakelijke vriendschap — niet wettelijk gelieerd maar wel aandachtspunt voor curator. Korte uitleg.",
+      "suggestedLength": "short",
+      "suggestedTone": "informational"
+    },
+    "geen": {
+      "id": "geen",
+      "label": "Geen — neutrale derde",
+      "context": "[LEGAL_PLACEHOLDER]",
+      "contentBrief": "Geen relatie — standaard pauliana-criteria gelden, geen bewijsvermoeden. Korte uitleg.",
+      "suggestedLength": "short",
+      "suggestedTone": "informational"
+    }
+  }
+}

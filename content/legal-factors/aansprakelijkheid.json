@@ -1,0 +1,239 @@
+{
+  "tool": "aansprakelijkheid-check",
+
+  "preTool": {
+    "title": "Voor je begint — lees dit eerst",
+    "body": "[LEGAL_PLACEHOLDER]",
+    "acceptLabel": "[LEGAL_PLACEHOLDER]",
+    "contentBrief": "Aansprakelijkheid legal-context introductie. Complexiteit van bestuurdersaansprakelijkheid (art. 2:248 BW, art. 36 IW '90, art. 23 Wpf, hoofdelijke aansprakelijkheid, borgstellingen). Wat deze tool doet (factor-detectie per categorie) en niet doet (geen verdict, geen advies). Mandatory checkbox onderaan. Body: ~200 woorden, neutrale toon. Title kan blijven."
+  },
+
+  "postResult": {
+    "disclaimer": {
+      "title": "Wat dit resultaat wel en niet zegt",
+      "body": "[LEGAL_PLACEHOLDER]",
+      "acceptLabel": "Ik begrijp het",
+      "contentBrief": "Tier-3 disclaimer. Aanwezigheid van factoren betekent niet aansprakelijkheid — alleen aandachtspunten voor advocaat-gesprek. Geen score. ~3-5 zinnen, feitelijk."
+    }
+  },
+
+  "categories": {
+    "belastingdienst": {
+      "id": "belastingdienst",
+      "label": "Belastingdienst",
+      "intro": {
+        "id": "belastingdienst_intro",
+        "label": "Belastingdienst — categorie-context",
+        "context": "[LEGAL_PLACEHOLDER]",
+        "contentBrief": "Context-blok bovenaan categorie. Bestuurdersaansprakelijkheid voor belastingschulden (art. 36 Invorderingswet 1990), meldingsplicht betalingsonmacht, gevolg te late melding (bewijsvermoeden). Multi-paragraph. Informatief.",
+        "suggestedLength": "long",
+        "suggestedTone": "informational"
+      },
+      "factors": {
+        "btw_open": {
+          "id": "btw_open",
+          "label": "Openstaande BTW-schuld",
+          "context": "[LEGAL_PLACEHOLDER]",
+          "contentBrief": "Waarom openstaande BTW relevant is voor bestuurdersaansprakelijkheid. Verwijs naar meldingsplicht art. 36 IW. ~2-3 zinnen.",
+          "suggestedLength": "short",
+          "suggestedTone": "informational"
+        },
+        "loonheffing_open": {
+          "id": "loonheffing_open",
+          "label": "Openstaande loonheffing",
+          "context": "[LEGAL_PLACEHOLDER]",
+          "contentBrief": "Loonheffing is een van de belasting-categorieën die bestuurder persoonlijk raakt bij niet-betaling + niet-melding. ~2-3 zinnen.",
+          "suggestedLength": "short",
+          "suggestedTone": "informational"
+        },
+        "andere_belasting_open": {
+          "id": "andere_belasting_open",
+          "label": "Andere belastingschuld",
+          "context": "[LEGAL_PLACEHOLDER]",
+          "contentBrief": "Andere belasting-soorten (Vpb, dividendbelasting, etc.). Korte uitleg en verwijzing naar meldingsplicht.",
+          "suggestedLength": "short",
+          "suggestedTone": "informational"
+        },
+        "melding_niet_gedaan": {
+          "id": "melding_niet_gedaan",
+          "label": "Geen melding betalingsonmacht gedaan",
+          "context": "[LEGAL_PLACEHOLDER]",
+          "contentBrief": "Niet melden binnen 14 dagen → bewijsvermoeden van kennelijk onbehoorlijk bestuur. KRITISCHE factor. NIET zeggen '100% aansprakelijk' — wel uitleggen het bewijsvermoeden + omkering bewijslast. Multi-paragraph.",
+          "suggestedLength": "long",
+          "suggestedTone": "warning"
+        },
+        "melding_tijdig": {
+          "id": "melding_tijdig",
+          "label": "Tijdig gemeld (<14 dagen)",
+          "context": "[LEGAL_PLACEHOLDER]",
+          "contentBrief": "Tijdige melding beschermt bestuurder — bewijslast verschuift terug naar fiscus. Korte uitleg.",
+          "suggestedLength": "short",
+          "suggestedTone": "informational"
+        },
+        "melding_te_laat": {
+          "id": "melding_te_laat",
+          "label": "Te laat gemeld (>14 dagen)",
+          "context": "[LEGAL_PLACEHOLDER]",
+          "contentBrief": "Te late melding heeft consequenties — bewijsvermoeden geldt grotendeels. Geen 'volledig aansprakelijk' — wel uitleg wat bewijsvermoeden inhoudt. Multi-paragraph.",
+          "suggestedLength": "long",
+          "suggestedTone": "warning"
+        }
+      }
+    },
+
+    "borgstellingen": {
+      "id": "borgstellingen",
+      "label": "Persoonlijke borgstellingen",
+      "intro": {
+        "id": "borgstellingen_intro",
+        "label": "Borgstellingen — categorie-context",
+        "context": "[LEGAL_PLACEHOLDER]",
+        "contentBrief": "Persoonlijke borgstellingen — wat ze zijn, wanneer ze opeisbaar worden, en hoe ze interageren met faillissement-procedure. Multi-paragraph. Informatief.",
+        "suggestedLength": "long",
+        "suggestedTone": "informational"
+      },
+      "factors": {
+        "borgstelling_aanwezig": {
+          "id": "borgstelling_aanwezig",
+          "label": "Persoonlijke borgstelling aanwezig",
+          "context": "[LEGAL_PLACEHOLDER]",
+          "contentBrief": "Aanwezigheid van borgstelling — wat dit betekent voor privé-positie. ~3-4 zinnen.",
+          "suggestedLength": "medium",
+          "suggestedTone": "informational"
+        },
+        "borgstelling_opeisbaar": {
+          "id": "borgstelling_opeisbaar",
+          "label": "Borgstelling opeisbaar",
+          "context": "[LEGAL_PLACEHOLDER]",
+          "contentBrief": "Opeisbaar = bank/crediteur kan claimen. Uitleg gevolgen, mogelijke onderhandeling. Paragraph.",
+          "suggestedLength": "medium",
+          "suggestedTone": "warning"
+        }
+      }
+    },
+
+    "onbehoorlijk_bestuur": {
+      "id": "onbehoorlijk_bestuur",
+      "label": "Onbehoorlijk bestuur (art. 2:248 BW)",
+      "intro": {
+        "id": "onbehoorlijk_bestuur_intro",
+        "label": "Onbehoorlijk bestuur — categorie-context",
+        "context": "[LEGAL_PLACEHOLDER]",
+        "contentBrief": "Art. 2:248 BW — wat is kennelijk onbehoorlijk bestuur, deponeringsplicht jaarrekening, administratieplicht art. 2:10 BW, bewijsvermoeden bij niet-naleving. Multi-paragraph.",
+        "suggestedLength": "long",
+        "suggestedTone": "informational"
+      },
+      "factors": {
+        "jaarrekening_niet_tijdig": {
+          "id": "jaarrekening_niet_tijdig",
+          "label": "Jaarrekening niet tijdig gedeponeerd (laatste 3 jaar)",
+          "context": "[LEGAL_PLACEHOLDER]",
+          "contentBrief": "Niet-tijdige deponering = bewijsvermoeden onbehoorlijk bestuur. Korte multi-zin uitleg met verwijzing naar art. 2:394 BW.",
+          "suggestedLength": "medium",
+          "suggestedTone": "warning"
+        },
+        "administratie_niet_op_orde": {
+          "id": "administratie_niet_op_orde",
+          "label": "Administratie niet op orde",
+          "context": "[LEGAL_PLACEHOLDER]",
+          "contentBrief": "Art. 2:10 BW administratieplicht. Bewijsvermoeden bij niet-naleving.",
+          "suggestedLength": "medium",
+          "suggestedTone": "warning"
+        },
+        "risicovolle_beslissing": {
+          "id": "risicovolle_beslissing",
+          "label": "Risicovolle/grote beslissing genomen",
+          "context": "[LEGAL_PLACEHOLDER]",
+          "contentBrief": "Wanneer een grote beslissing als onbehoorlijk kan kwalificeren. Niet elke risicovolle keuze is onbehoorlijk — context-afhankelijk. Paragraph.",
+          "suggestedLength": "medium",
+          "suggestedTone": "informational"
+        },
+        "betaling_aan_zelf": {
+          "id": "betaling_aan_zelf",
+          "label": "Recente betaling aan zichzelf boven redelijk niveau",
+          "context": "[LEGAL_PLACEHOLDER]",
+          "contentBrief": "Selectieve betaling aan bestuurder vlak voor faillissement — pauliana-risico EN onbehoorlijk-bestuur-risico. Paragraph, neutraal-feitelijk.",
+          "suggestedLength": "medium",
+          "suggestedTone": "warning"
+        }
+      }
+    },
+
+    "pensioenpremies": {
+      "id": "pensioenpremies",
+      "label": "Pensioenpremies",
+      "intro": {
+        "id": "pensioenpremies_intro",
+        "label": "Pensioenpremies — categorie-context",
+        "context": "[LEGAL_PLACEHOLDER]",
+        "contentBrief": "Bestuurdersaansprakelijkheid voor pensioenpremies (art. 23 Wet verplichte deelneming Pensioenfonds, meldingsplicht). Paragraph.",
+        "suggestedLength": "medium",
+        "suggestedTone": "informational"
+      },
+      "factors": {
+        "pensioen_achterstallig": {
+          "id": "pensioen_achterstallig",
+          "label": "Pensioenpremies achterstallig",
+          "context": "[LEGAL_PLACEHOLDER]",
+          "contentBrief": "Achterstallige premies + niet melden → vergelijkbare bewijsvermoeden-structuur als belasting. Paragraph.",
+          "suggestedLength": "medium",
+          "suggestedTone": "warning"
+        }
+      }
+    },
+
+    "hoofdelijke_aansprakelijkheid": {
+      "id": "hoofdelijke_aansprakelijkheid",
+      "label": "Hoofdelijke aansprakelijkheid",
+      "intro": {
+        "id": "hoofdelijke_aansprakelijkheid_intro",
+        "label": "Hoofdelijke aansprakelijkheid — categorie-context",
+        "context": "[LEGAL_PLACEHOLDER]",
+        "contentBrief": "Wat is hoofdelijke aansprakelijkheid in contracten — leverancier kan elke partij voor het geheel aanspreken. Paragraph.",
+        "suggestedLength": "medium",
+        "suggestedTone": "informational"
+      },
+      "factors": {
+        "hoofdelijk_aanwezig": {
+          "id": "hoofdelijk_aanwezig",
+          "label": "Hoofdelijke aansprakelijkheid afgegeven",
+          "context": "[LEGAL_PLACEHOLDER]",
+          "contentBrief": "Aanwezigheid van hoofdelijke aansprakelijkheid = direct privé-risico. Paragraph.",
+          "suggestedLength": "medium",
+          "suggestedTone": "warning"
+        }
+      }
+    },
+
+    "sociale_premies_uwv": {
+      "id": "sociale_premies_uwv",
+      "label": "Sociale premies UWV",
+      "intro": {
+        "id": "sociale_premies_uwv_intro",
+        "label": "Sociale premies UWV — categorie-context",
+        "context": "[LEGAL_PLACEHOLDER]",
+        "contentBrief": "Bestuurdersaansprakelijkheid voor sociale premies. Vergelijkbare structuur als belasting (meldingsplicht). Paragraph.",
+        "suggestedLength": "medium",
+        "suggestedTone": "informational"
+      },
+      "factors": {
+        "sociale_premies_achterstallig": {
+          "id": "sociale_premies_achterstallig",
+          "label": "Sociale premies achterstallig",
+          "context": "[LEGAL_PLACEHOLDER]",
+          "contentBrief": "Achterstallige UWV-premies — meldingsplicht en gevolgen. Paragraph.",
+          "suggestedLength": "medium",
+          "suggestedTone": "warning"
+        },
+        "uwv_melding_niet_gedaan": {
+          "id": "uwv_melding_niet_gedaan",
+          "label": "Geen melding betalingsonmacht UWV",
+          "context": "[LEGAL_PLACEHOLDER]",
+          "contentBrief": "Niet-melden bij UWV — bewijsvermoeden, vergelijkbaar met fiscus. Paragraph.",
+          "suggestedLength": "long",
+          "suggestedTone": "warning"
+        }
+      }
+    }
+  }
+}
