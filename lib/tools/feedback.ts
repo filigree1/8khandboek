@@ -2,6 +2,8 @@
 
 import { requireAuthRaw } from "@/lib/supabase/profile";
 import { createClient } from "@/lib/supabase/server";
+import { sendEmail } from "@/lib/resend/send";
+import { feedbackAcknowledgmentEmail } from "@/lib/resend/templates";
 
 export type SubmitFeedbackInput = {
   toolSlug: string;
@@ -9,6 +11,16 @@ export type SubmitFeedbackInput = {
   comment?: string;
   contactEmail?: string;
   toolVersion?: string;
+};
+
+/** Slug → leesbaar label voor in de bevestigingsmail. */
+const TOOL_LABELS: Record<string, string> = {
+  "pauliana-scanner": "de Pauliana-scanner",
+  "aansprakelijkheid-check": "de Aansprakelijkheid-quickcheck",
+  waardeberekening: "de Waardeberekening",
+  cashflow: "de Cashflow-projectie",
+  schulden: "Schulden prioriteren",
+  route: "de Route-bepaling",
 };
 
 export async function submitToolFeedback(
@@ -32,5 +44,21 @@ export async function submitToolFeedback(
     tool_version: input.toolVersion ?? "v1",
   });
   if (error) return { ok: false, error: error.message };
+
+  // Bevestigingsmail als de gebruiker een contact-adres opgaf (best-effort:
+  // de feedback is al opgeslagen, een mislukte mail mag de submit niet breken).
+  const contactEmail = input.contactEmail?.trim();
+  if (contactEmail) {
+    try {
+      const mail = feedbackAcknowledgmentEmail({
+        toolLabel: TOOL_LABELS[input.toolSlug] ?? input.toolSlug,
+        rating: input.rating,
+      });
+      await sendEmail({ to: contactEmail, ...mail });
+    } catch {
+      // Stil — feedback is opgeslagen, dat is wat telt.
+    }
+  }
+
   return { ok: true };
 }

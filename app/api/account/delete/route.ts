@@ -2,6 +2,8 @@ import { NextResponse } from "next/server";
 import { createServerClient } from "@supabase/ssr";
 import { createClient } from "@/lib/supabase/server";
 import { env } from "@/lib/env";
+import { sendEmail } from "@/lib/resend/send";
+import { accountDeletedEmail } from "@/lib/resend/templates";
 
 export const runtime = "nodejs";
 
@@ -79,6 +81,21 @@ export async function POST() {
       { ok: false, failed: failed.map((s) => s.table) },
       { status: 500 },
     );
+  }
+
+  // Bevestigingsmail (best-effort — de verwijdering is al geslaagd, een
+  // mislukte mail mag de 200 niet blokkeren). Bewust ná de wipes en vóór
+  // signOut; user.email hebben we nog in scope.
+  if (user.email) {
+    try {
+      const mail = accountDeletedEmail({ email: user.email });
+      await sendEmail({ to: user.email, ...mail });
+    } catch (err) {
+      console.error("[account.delete] confirmation email failed", {
+        userId,
+        err: err instanceof Error ? err.message : String(err),
+      });
+    }
   }
 
   await supabase.auth.signOut();

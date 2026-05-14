@@ -3,6 +3,8 @@ import type Stripe from "stripe";
 import { createServerClient } from "@supabase/ssr";
 import { getStripe } from "@/lib/stripe/server";
 import { env } from "@/lib/env";
+import { sendEmail } from "@/lib/resend/send";
+import { purchaseConfirmationEmail } from "@/lib/resend/templates";
 
 export const runtime = "nodejs";
 
@@ -144,6 +146,24 @@ async function fulfillPurchase(args: {
     }
     // Otherwise account is created in /welkom flow; purchase row will be
     // re-linked there by stripe_session_id.
+
+    // Ontvangstbevestiging (best-effort — een mislukte mail mag de
+    // fulfillment nooit laten falen, anders retry't Stripe onnodig).
+    try {
+      const tier = productKey === "tier_premium" ? "premium" : "basis";
+      const mail = purchaseConfirmationEmail({
+        email,
+        tier,
+        amountCents,
+        loginUrl: `${env.NEXT_PUBLIC_APP_URL}/dashboard`,
+      });
+      await sendEmail({ to: email, ...mail });
+    } catch (err) {
+      console.error("[stripe.webhook] receipt email failed", {
+        sessionId: stripeSessionId,
+        err: err instanceof Error ? err.message : String(err),
+      });
+    }
     return;
   }
 
