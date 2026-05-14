@@ -17,6 +17,8 @@ import {
 import { saveToolResult } from "@/lib/tools/save";
 import { LegalGate } from "@/components/portal/legal-gate";
 import { FactorAccordion, type FactorItem } from "@/components/portal/factor-accordion";
+import { FeedbackWidget } from "@/components/portal/feedback-widget";
+import { isFeedbackEnabledFor } from "@/lib/tools/config";
 import { PAULIANA_CONFIG } from "@/lib/tools/legal-factors";
 
 type Stage = "setup" | "result";
@@ -655,6 +657,10 @@ function ResultView({
           </span>
         )}
       </div>
+
+      {isFeedbackEnabledFor("pauliana-scanner") && (
+        <FeedbackWidget toolSlug="pauliana-scanner" />
+      )}
     </div>
   );
 }

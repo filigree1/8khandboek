@@ -76,9 +76,26 @@ delete from questionnaire_responses where user_id = '<uid>';
 delete from tool_results where user_id = '<uid>';
 delete from sparring_bookings where user_id = '<uid>';
 update purchases set user_id = null where user_id = '<uid>';
+-- tool_feedback: PII scrubben, anonieme rating + comment bewaren
+update tool_feedback set user_id = null, contact_email = null where user_id = '<uid>';
 delete from profiles where id = '<uid>';
 -- Dan in Supabase dashboard: Auth → Users → delete <uid>
 ```
+
+## Admin-toegang (/admin/*)
+
+De `/admin/*` routes (o.a. `/admin/feedback`) zijn single-admin: alleen
+de user met email gelijk aan `ADMIN_EMAIL` komt erin. `requireAdmin()`
+redirect iedereen anders naar `/` (of `/login` als niet ingelogd).
+
+- Env: `ADMIN_EMAIL` in `.env.local` (en Vercel project env). Niet gezet?
+  Dan valt de code terug op `andre@8khandboek.nl` — zie `lib/env.ts`.
+- Admin overdragen of toevoegen: `ADMIN_EMAIL` aanpassen in Vercel →
+  redeploy. Multi-admin vereist een echte `admins`-tabel; voor V1 bewust
+  niet gebouwd (één admin volstaat).
+- De service-role client (RLS-bypass) is alleen verkrijgbaar als
+  return-waarde van `requireAdmin()` — niet standalone importeerbaar.
+  Nieuwe admin-pages dus altijd `const { serviceClient } = await requireAdmin()`.
 
 ## Content — nieuwe hoofdstukken/tools toevoegen
 

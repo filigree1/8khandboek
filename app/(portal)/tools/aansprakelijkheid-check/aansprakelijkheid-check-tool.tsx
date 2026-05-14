@@ -13,6 +13,8 @@ import {
 import { saveToolResult } from "@/lib/tools/save";
 import { LegalGate } from "@/components/portal/legal-gate";
 import { FactorAccordion, type FactorItem } from "@/components/portal/factor-accordion";
+import { FeedbackWidget } from "@/components/portal/feedback-widget";
+import { isFeedbackEnabledFor } from "@/lib/tools/config";
 import {
   AANSPRAKELIJKHEID_CONFIG,
   factorContext,
@@ -774,6 +776,10 @@ function ResultView({
           </span>
         )}
       </div>
+
+      {isFeedbackEnabledFor("aansprakelijkheid-check") && (
+        <FeedbackWidget toolSlug="aansprakelijkheid-check" />
+      )}
     </div>
   );
 }

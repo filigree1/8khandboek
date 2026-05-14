@@ -74,6 +74,17 @@ export interface ToolResult {
   created_at: string;
 }
 
+export interface ToolFeedback {
+  id: string;
+  tool_slug: string;
+  user_id: string | null;
+  rating: number;
+  comment: string | null;
+  contact_email: string | null;
+  tool_version: string;
+  created_at: string;
+}
+
 export interface ChatMessage {
   id: string;
   user_id: string;

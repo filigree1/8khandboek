@@ -54,6 +54,19 @@ export async function POST() {
     .eq("user_id", userId);
   steps.push({ table: "purchases(scrub)", error: purchaseErr?.message ?? null });
 
+  // Tool-feedback: keep anonymous rating + comment for product insight,
+  // scrub the PII (user_id + contact_email). Must run before the profiles
+  // wipe — the FK is `on delete set null` for user_id, but contact_email
+  // would otherwise survive as identifiable data.
+  const { error: feedbackErr } = await admin
+    .from("tool_feedback")
+    .update({ user_id: null, contact_email: null })
+    .eq("user_id", userId);
+  steps.push({
+    table: "tool_feedback(scrub)",
+    error: feedbackErr?.message ?? null,
+  });
+
   await wipe("profiles", "id");
 
   const { error: authErr } = await admin.auth.admin.deleteUser(userId);

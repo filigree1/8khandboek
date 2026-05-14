@@ -59,4 +59,8 @@ export const env = {
   get NEXT_PUBLIC_APP_URL() {
     return optional("NEXT_PUBLIC_APP_URL") ?? "http://localhost:3000";
   },
+  // Admin (single admin pattern voor /admin/* pages — check profile.email)
+  get ADMIN_EMAIL() {
+    return optional("ADMIN_EMAIL") ?? "andre@8khandboek.nl";
+  },
 };
