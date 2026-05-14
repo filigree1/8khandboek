@@ -149,10 +149,24 @@ self-review + commit per taak.
 ### Status einde sessie
 
 - tsc clean · `next build` clean · tests **47/47** passing
-- 9 commits toegevoegd: `a89d5a2` → `9e9eeb8` (+ deze session-end commit)
+- 9 commits toegevoegd: `a89d5a2` → `9e9eeb8` (+ session-end commit `1e4f14f`)
 - Branch `ralph-tools-1-2-3`, niet gepusht
 - Geen blockers. Niets aan `content/legal-factors/*.json` of
   `content/_interviews/` aangeraakt (Andre's domein).
-- Openstaand voor Andre: 2 migraties reviewen + deployen, Plausible
-  configureren, 39 legal-placeholders invullen, en de drie docs-plannen
-  (git-cleanup / stash-decision / merge-plan) uitvoeren wanneer het uitkomt.
+- Openstaand voor Andre: 2 migraties reviewen + deployen, 39 legal-
+  placeholders invullen, en de drie docs-plannen (git-cleanup /
+  stash-decision / merge-plan) uitvoeren wanneer het uitkomt.
+
+### 2026-05-14 — Naloop: Plausible omgezet naar nieuwe scriptvariant
+
+Commit `4c34bff` — `components/analytics/plausible.tsx` overgezet van de
+klassieke `script.tagged-events.js` + `data-domain` naar de nieuwe 2025-
+variant met uniek per-site script-URL (`pa-8_41gfJE5W-0-un0PWWYN.js`).
+Inline-init = Andre's exacte dashboard-snippet (queue-stub). `NODE_ENV`-
+gate en `track()`-compatibiliteit behouden. tsc + build clean.
+
+**Openstaand voor Andre (Plausible):** het dashboard-scherm "Verify
+Script installation" slaagt pas ná een productie-deploy — de component
+rendert bewust `null` in dev. Optional measurements (outbound links /
+file downloads / form submissions) zitten al in het gegenereerde script;
+laten aangevinkt. Volgorde: deploy → daarna verifiëren.
