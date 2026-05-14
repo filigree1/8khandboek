@@ -16,7 +16,7 @@ export const TIERS = {
       "Volledig programma met 18 hoofdstukken",
       "Slimme intake-vragenlijst",
       "Persoonlijke planning",
-      "Drie interactieve tools",
+      "Zes interactieve tools",
       "AI-chatbot: 100 vragen (max 5 per dag)",
       "Levenslange toegang",
       "Updates wanneer wetgeving verandert",
