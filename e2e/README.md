@@ -26,18 +26,34 @@ Deze hebben een ingelogde Supabase-user nodig. Zonder testaccount worden ze
 
 ### Testaccount aanleveren
 
-Zet in de omgeving (bijv. `.env.local` of CI-secrets):
+Zet in `.env.local` (of als CI-secrets):
 
 ```
-E2E_TEST_EMAIL=...        # bestaande, bevestigde Supabase-user, onboarding afgerond
+E2E_TEST_EMAIL=...        # bestaande, bevestigde Supabase-user
 E2E_TEST_PASSWORD=...
 E2E_ADMIN_EMAIL=...       # optioneel, user met email == ADMIN_EMAIL
 E2E_ADMIN_PASSWORD=...
 ```
 
-Zodra die gezet zijn draaien de sessie-specs automatisch mee — geen code-
-wijziging nodig. `account-delete.spec.ts` verwijdert het account **niet**
-echt (alleen de bevestig-UI wordt getest) om het testaccount te sparen.
+`playwright.config.ts` laadt `.env.local` zelf in (de runner is een los
+proces). Zodra de creds gezet zijn draaien de sessie-specs automatisch mee
+— geen code-wijziging nodig.
+
+**Belangrijk:** het testaccount heeft een `profiles`-rij nodig met
+`onboarding_completed = true` (anders kaatst elke beschermde route terug
+naar `/login`). Een handmatig in Supabase aangemaakte user heeft die rij
+niet automatisch — de signup-flow maakt hem normaliter aan.
+
+`account-delete.spec.ts` verwijdert het account **niet** echt (alleen de
+bevestig-UI wordt getest) om het testaccount te sparen.
+
+### Flakiness
+
+De sessie-specs loggen per test in via het echte formulier tegen een
+remote Supabase. Dat geeft af en toe een sessie-cookie-race; `ensureAuth()`
+verifieert de sessie en herprobeert één keer, en `retries: 2` in de config
+vangt de rest. Een volledig solide alternatief is het storageState-patroon
+(één keer inloggen, cookie hergebruiken) — losse v1.1-verbetering.
 
 ## Bekende afwijking — pricing-varianten
 

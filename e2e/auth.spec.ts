@@ -113,7 +113,11 @@ test.describe("auth — logout", () => {
     test.skip(!HAS_AUTH, "Geen E2E_TEST_EMAIL/E2E_TEST_PASSWORD gezet.");
     await ensureAuth(page);
     await page.goto("/profiel");
-    await page.getByRole("button", { name: "Uitloggen" }).click();
+    // De portal-sidebar heeft óók een Uitloggen-knop — scope op #main.
+    await page
+      .locator("#main")
+      .getByRole("button", { name: "Uitloggen" })
+      .click();
     await page.waitForURL("/");
     // Na uitloggen is een beschermd pad weer dicht.
     await page.goto("/dashboard");

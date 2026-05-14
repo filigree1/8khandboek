@@ -42,8 +42,10 @@ test.describe("tools — waardeberekening", () => {
     await page.getByRole("button", { name: "Toon resultaat" }).click();
 
     await expect(page.getByText("Doorstart-bod range")).toBeVisible();
-    await expect(page.getByText("Liquidatie")).toBeVisible();
-    await expect(page.getByText("Gezonde exit")).toBeVisible();
+    await expect(page.getByText("Liquidatie", { exact: true })).toBeVisible();
+    await expect(
+      page.getByText("Gezonde exit", { exact: true }),
+    ).toBeVisible();
     await expect(
       page.getByRole("button", { name: /Bewerk inputs/ }),
     ).toBeVisible();
@@ -113,7 +115,7 @@ test.describe("tools — aansprakelijkheid-check", () => {
     await expect(page.getByText("Aanwezige factoren")).toBeVisible();
     await expect(page.getByText("Onbekend", { exact: true })).toBeVisible();
     await expect(
-      page.getByRole("button", { name: /Bewerk inputs/ }),
+      page.getByRole("button", { name: /Bewerk antwoorden/ }),
     ).toBeVisible();
   });
 });

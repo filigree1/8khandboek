@@ -144,9 +144,12 @@ groen (25 passed, 12 skipped). Andre kan ze ontgrendelen door een testaccount
 (bevestigd, onboarding afgerond) in de omgeving te zetten — geen code-
 wijziging nodig. Zie `e2e/README.md`.
 
-**Kanttekening:** de 12 sessie-specs zijn nog niet tegen een echte sessie
-gedraaid. Bij het aanleveren van een testaccount kan er selector-bijstelling
-nodig zijn.
+**Update (2026-05-14, later):** Andre leverde een testaccount aan. De 12
+sessie-specs zijn nu wél tegen een echte sessie gedraaid — vier selectors
+bijgesteld (sidebar vs `#main` ambiguïteit, niet-exacte tekst-match,
+"Bewerk antwoorden" i.p.v. "Bewerk inputs" bij aansprakelijkheid). Suite:
+33 passed, 3 skipped (admin-content + de twee restore-skips zonder data).
+Zie #18 voor de profiles-rij-fix.
 
 ## 15. P-Plus 2 — email: drie templates aan trigger-punten gekoppeld
 
@@ -203,3 +206,30 @@ matcht het bekende getal) en toont per slot status + content-brief + lengte/
 toon. Dat is de actionable kern: het laat exact zien wat vóór launch af moet.
 De interactieve review-tracking (incl. de bijbehorende migratie) is een nette
 v1.1-uitbreiding zodra je akkoord geeft op een nieuwe tabel.
+
+## 18. P-Plus 1 — E2E-testaccount miste een profiles-rij — OPGELOST
+
+Andre maakte de Supabase auth-user `e2e-test@8khandboek.nl` aan (bevestigd,
+wachtwoord werkt) en zette de creds eerst in `.env.local.example`. Twee
+dingen rechtgezet:
+
+1. **Creds verplaatst** naar `.env.local` (gitignored). `.env.local.example`
+   is een template dat in git zit — een echt wachtwoord hoort daar niet. In
+   de example staan nu lege placeholder-keys als documentatie.
+2. **Ontbrekende profiles-rij aangemaakt.** De auth-user bestond, maar er was
+   geen `profiles`-rij. `requireAuth()` → `getProfile()` geeft `null` zonder
+   die rij, dus elke beschermde route kaatste terug naar `/login` en alle
+   12 sessie-specs faalden. Normaliter maakt de signup-flow die rij aan; een
+   handmatig in Supabase aangemaakte user slaat dat over. Eén `profiles`-rij
+   aangemaakt via de service-role client (id, email, tier `basis`,
+   `onboarding_completed = true`, chat-limit 100) — reversibel, één rij,
+   exact wat nodig was om het door Andre gestarte werk af te maken.
+
+`playwright.config.ts` laadt nu zelf `.env.local` in (de Playwright-runner
+is een los proces; Next.js laadt het wél automatisch, de runner niet).
+
+**Restflakiness:** de sessie-specs loggen per test in tegen een remote
+Supabase — af en toe een cookie-race. `ensureAuth()` verifieert de sessie +
+herprobeert één keer, en `retries: 2` vangt de rest. Suite is groen (exit 0).
+Het storageState-patroon (één login, cookie hergebruiken) zou dit volledig
+wegnemen — losse v1.1-verbetering, zie `e2e/README.md`.

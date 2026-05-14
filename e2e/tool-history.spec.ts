@@ -29,7 +29,7 @@ test.describe("tool-historie", () => {
     ).toBeVisible();
 
     const emptyState = page.getByText(/nog geen .* opgeslagen/);
-    const rows = page.locator("ul > li");
+    const rows = page.locator("#main ul > li");
     // Eén van beide moet waar zijn: lege staat óf minstens één rij.
     await expect(emptyState.or(rows.first())).toBeVisible();
   });
@@ -73,7 +73,7 @@ test.describe("tool-historie", () => {
 
   test("historie-rij heeft verwijder- en restore-acties", async ({ page }) => {
     await page.goto(HISTORY);
-    const rows = page.locator("ul > li");
+    const rows = page.locator("#main ul > li");
     const count = await rows.count();
     test.skip(count === 0, "Lege historie — niets te testen.");
 
