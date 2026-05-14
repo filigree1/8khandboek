@@ -3,15 +3,15 @@
 
   "preTool": {
     "title": "Voor je begint — lees dit eerst",
-    "body": "[LEGAL_PLACEHOLDER]",
-    "acceptLabel": "[LEGAL_PLACEHOLDER]",
+    "body": "Pauliana is het juridisch instrument waarmee een curator bepaalde transacties die plaatsvonden vóór het faillissement ongedaan kan maken. De wettelijke basis ligt in artikel 42 tot en met 47 Faillissementswet.\n\nHet doel van pauliana is bescherming van het collectief van schuldeisers. Als een failliet vlak voor het faillissement bepaalde crediteuren bevoordeelde, vermogen wegsluisde naar gelieerde partijen, of schenkingen deed, kan de curator deze transacties terugdraaien om het vermogen ten goede te laten komen aan alle schuldeisers gezamenlijk.\n\nEr zijn twee hoofdvormen:\n1. Faillissementspauliana (art. 42 Fw): voor onverplichte rechtshandelingen die de schuldeisers benadelen. Voor onverplichte handelingen geldt een terugkijktermijn tot 1 jaar voor faillissement, voor transacties met gelieerde partijen geldt deze tot 3 jaar.\n2. Schuldenaarspauliana (art. 47 Fw): voor verplichte handelingen waarvan beide partijen wisten dat het faillissement was aangevraagd of waarover overleg was geweest om de schuldeiser te bevoordelen.\n\nWat deze tool wel doet: factor-detectie per transactie. Welke factoren zijn aanwezig die bij pauliana-onderzoek aandacht krijgen.\n\nWat deze tool niet doet: geen juridische beoordeling of een transactie daadwerkelijk paulianeus is. Curatoren en rechters wegen factoren in samenhang, beoordelen intentie en context, en bezien de gehele bedrijfsvoering.\n\nDe aanwezigheid van factoren is een aandachtspunt voor het gesprek met een insolventie-advocaat, geen verdict.",
+    "acceptLabel": "Ik begrijp dat deze tool factoren detecteert en geen juridisch advies geeft. Ik zal voor mijn specifieke situatie een insolventie-advocaat raadplegen.",
     "contentBrief": "Pauliana legal-context introductie. Wat is pauliana (art. 42-47 Fw), wat doet deze tool wel/niet (geen advies, geen verdict, alleen factor-detectie), waarom je een advocaat nodig hebt voor echte beoordeling. Mandatory checkbox-tekst onderaan. Body: ~150-200 woorden, neutrale toon. Checkbox-label: 'Ik begrijp dat dit geen juridisch advies is en dat ik een advocaat raadpleeg voor mijn specifieke situatie' (of vergelijkbaar). Title kan blijven."
   },
 
   "postResult": {
     "disclaimer": {
       "title": "Wat dit resultaat wel en niet zegt",
-      "body": "[LEGAL_PLACEHOLDER]",
+      "body": "Deze tool toont welke factoren in jouw transacties aanwezig zijn. De aanwezigheid van factoren is een aandachtspunt, geen verdict over pauliana.\n\nCuratoren beoordelen pauliana in samenhang: zij wegen factoren tegen elkaar, kijken naar intentie van partijen, de gehele financiële situatie van de onderneming op moment van transactie, en de aard van de tegenprestatie.\n\nEen transactie met meerdere factoren is niet automatisch paulianeus. Een transactie met geen of weinig factoren is niet automatisch veilig. De context en de motivering achter een transactie zijn vaak doorslaggevend.\n\nPer transactie waar factoren zijn gedetecteerd: documenteer waarom de transactie op dat moment werd gedaan, welke tegenprestatie er stond, en welke alternatieven zijn overwogen. Bespreek dit met een insolventie-advocaat voordat je antwoord geeft aan een curator over deze transacties.\n\nAan deze tool kunnen geen rechten worden ontleend.",
       "acceptLabel": "Ik begrijp het",
       "contentBrief": "Tier-3 disclaimer voor pauliana-resultaat. Benoemt dat aanwezigheid van factoren niet automatisch pauliana betekent; dat een curator naar de geheel kijkt; dat een advocaat per transactie moet beoordelen. ~3-5 zinnen. Geen geruststelling, geen alarm — feitelijk."
     }
@@ -21,7 +21,7 @@
     "gelieerde_partij": {
       "id": "gelieerde_partij",
       "label": "Gelieerde partij",
-      "context": "[LEGAL_PLACEHOLDER]",
+      "context": "Transacties met gelieerde partijen krijgen verhoogde aandacht in pauliana-onderzoek. De wettelijke basis ligt in artikel 43 Faillissementswet, dat bewijsvermoedens bevat ten gunste van de curator wanneer de wederpartij gelieerd is.\n\nVoor onverplichte rechtshandelingen (art. 42 Fw) waarbij de wederpartij een gelieerde partij is, wordt vermoed dat beide partijen wisten of behoorden te weten dat het faillissement zou volgen. Dit vermoeden geldt tot één jaar voor het faillissement. Voor specifieke transacties met gelieerden geldt zelfs een terugkijktermijn tot drie jaar.\n\nWaarom deze verzwaarde positie:\n- Gelieerde partijen hebben doorgaans betere informatie over de financiële toestand van de onderneming\n- Risico op vermogensverschuiving naar bevoordeelde partijen is groter\n- Bevoordeling kan zich voordoen zonder dat formeel \"wetenschap van faillissement\" aantoonbaar is\n\nWat te documenteren bij transacties met gelieerde partijen:\n- Welke tegenprestatie stond tegenover de betaling\n- Was de prijs marktconform\n- Bestond er een opeisbare verplichting\n- Welke alternatieven waren overwogen\n- In welke financiële fase van de onderneming vond de transactie plaats\n\nBelangrijk: niet elke transactie met een gelieerde partij is automatisch verdacht. Reguliere zakelijke transacties met holdings, dochterondernemingen of familieleden zijn legitiem zolang ze marktconform zijn en aantoonbaar zakelijk gedreven.",
       "contentBrief": "Uitleg waarom transacties met gelieerde partijen (familie, holdings, mede-bestuurders) extra aandacht krijgen in pauliana-onderzoek. Verwijs naar bewijsvermoeden art. 43 Fw, periode tot 1 jaar voor onverplichte rechtshandelingen, tot 3 jaar specifiek voor gelieerden. Multi-paragraph. Neutrale, informatieve toon.",
       "suggestedLength": "long",
       "suggestedTone": "informational"
@@ -29,7 +29,7 @@
     "tijdspanne_tot_faillissement": {
       "id": "tijdspanne_tot_faillissement",
       "label": "Tijdspanne tot faillissement",
-      "context": "[LEGAL_PLACEHOLDER]",
+      "context": "De tijd tussen een transactie en de uitspraak van het faillissement is een belangrijke factor in pauliana-onderzoek. Hoe dichter bij faillissement, hoe kritischer curator naar de transactie kijkt.\n\nWettelijke terugkijktermijnen:\n- Onverplichte rechtshandelingen (art. 42 Fw): 1 jaar voor faillissement\n- Onverplichte rechtshandelingen met gelieerde partijen: 3 jaar voor faillissement\n- Verplichte handelingen met wetenschap van faillissement (art. 47 Fw): in beginsel geen vaste termijn, maar moeilijker te bewijzen naarmate verder in tijd\n\nPraktische gradaties die curatoren in praktijk hanteren:\n- Transactie in laatste maand voor faillissement: zeer kritisch onderzoek\n- Transactie 1-3 maanden voor faillissement: kritisch onderzoek\n- Transactie 3-6 maanden voor faillissement: regulier onderzoek\n- Transactie 6-12 maanden voor faillissement: lichter onderzoek, focus op grote of opvallende posten\n- Transactie langer dan 12 maanden voor faillissement: alleen bij gelieerde partijen of bewezen wetenschap van faillissement\n\nBij tijdige professionele begeleiding vóór faillissement: betalingen aan adviseurs die reëel werk leveren worden door rechtspraak in beginsel beschermd, ook als ze dicht voor faillissement plaatsvonden. Hoge Raad en gerechtshoven bevestigden dit meerdere keren.",
       "contentBrief": "Hoe de tijd tussen een transactie en de faillissement-uitspraak het pauliana-onderzoek beïnvloedt. Genoem 1-jaars en 3-jaars perspectieven voor verschillende soorten transacties en partijen. Paragraph. Informatief.",
       "suggestedLength": "medium",
       "suggestedTone": "informational"
@@ -37,7 +37,7 @@
     "bedrag": {
       "id": "bedrag",
       "label": "Bedrag",
-      "context": "[LEGAL_PLACEHOLDER]",
+      "context": "Het bedrag van een transactie is relevant voor pauliana-beoordeling, maar er bestaat geen vaste wettelijke drempel waarboven een transactie verdacht is.\n\nWat wel meespeelt:\n- Bedrag in verhouding tot de totale boedel (proportionaliteit)\n- Bedrag in verhouding tot de andere openstaande schulden\n- Bedrag in verhouding tot reguliere bedrijfsuitgaven\n- Bedrag in verhouding tot de aard van de tegenprestatie\n\nIn jurisprudentie: zowel kleine als grote transacties zijn paulianeus verklaard. Een grote eenmalige betaling aan een gelieerde partij is verdacht, maar zo kan ook een serie kleine reguliere betalingen die samen een patroon van bevoordeling vormen.\n\nCuratoren onderzoeken vrijwel altijd:\n- Transacties boven een praktische drempel (in praktijk vaak €5.000-€10.000 individueel)\n- Cumulatieve betalingen aan één crediteur in laatste maanden\n- Afwijkingen van het gebruikelijke betalingspatroon\n\nHet bedrag op zichzelf is geen bewijs. Een marktconforme betaling van €50.000 aan een leverancier voor geleverde goederen is in beginsel legitiem. Een betaling van €5.000 aan een familielid voor onduidelijke diensten kan paulianeus zijn.\n\nBespreek met advocaat: welke transacties qua omvang of cumulatie opvallen, en welke onderbouwing van de zakelijke noodzaak per transactie beschikbaar is.",
       "contentBrief": "Waarom bedrag relevant is voor pauliana — proportionaliteit ten opzichte van de boedel, maar geen vaste drempel. Geen 'boven X euro is verdacht' — pauliana is altijd contextueel. ~2-3 zinnen. Informatief.",
       "suggestedLength": "short",
       "suggestedTone": "informational"
@@ -45,7 +45,7 @@
     "soort_transactie": {
       "id": "soort_transactie",
       "label": "Soort transactie",
-      "context": "[LEGAL_PLACEHOLDER]",
+      "context": "Het soort transactie bepaalt onder welk pauliana-artikel de beoordeling valt en welke bewijslast geldt.\n\nReguliere betalingen aan crediteuren voor geleverde goederen of diensten:\n- Vallen onder schuldenaarspauliana (art. 47 Fw)\n- Curator moet aantonen dat beide partijen wisten dat faillissement was aangevraagd of dat overleg was om de crediteur te bevoordelen\n- Hoge bewijslast voor curator\n\nVerrekeningen (compensatie van vorderingen over en weer):\n- Onder bepaalde voorwaarden geldig (art. 53 Fw), onder andere niet\n- Verrekening van vóór faillissement opgekomen vorderingen vaak houdbaar\n- Verrekening kort voor faillissement waarbij men wetenschap had: risico\n- Specifieke regels voor groepsverrekening\n\nSchenkingen en onverplichte rechtshandelingen:\n- Vallen onder faillissementspauliana (art. 42 Fw)\n- Bij benadeling van schuldeisers vermoed paulianeus binnen 1 jaar voor faillissement\n- Bewijsvermoedens kunnen gelden afhankelijk van wederpartij\n\nVooruitbetalingen zonder geleverde tegenprestatie:\n- Risicovol omdat er geen opeisbare verplichting tegenover stond\n- Curator zal vaak vragen om bewijs van de tegenprestatie en de redelijkheid\n\nSelectieve betalingen:\n- Bestuurder kiest welke crediteur wordt betaald terwijl niet alle crediteuren kunnen worden voldaan\n- In beginsel toegestaan totdat faillissement onontkoombaar is\n- Daarna onrechtmatig en mogelijk paulianeus\n\nOnverplichte rechtshandelingen onder bezwarende titel:\n- Bijvoorbeeld activa verkopen onder marktwaarde aan derden\n- Verschil tussen marktwaarde en betaalde prijs kan teruggevorderd worden",
       "contentBrief": "Korte uitleg per categorie (betaling, verrekening, schenking, vooruitbetaling, selectieve betaling, onverplichte rechtshandeling). Welke pauliana-vorm raakt elke categorie (art. 42 vs 47 Fw, faillissementspauliana vs schuldenaarspauliana). Multi-paragraph als nodig.",
       "suggestedLength": "long",
       "suggestedTone": "informational"
@@ -56,7 +56,7 @@
     "partner_familie": {
       "id": "partner_familie",
       "label": "Partner / familie",
-      "context": "[LEGAL_PLACEHOLDER]",
+      "context": "Echtgenoten, geregistreerde partners, bloedverwanten in rechte lijn en aanverwanten in rechte lijn worden door artikel 7 Faillissementswet aangemerkt als gelieerde partijen. Voor pauliana-doeleinden geldt artikel 43 Fw: bij transacties met deze personen wordt wetenschap van benadeling vermoed.\n\nDit betekent niet dat alle transacties met familie verdacht zijn, maar wel dat de bewijslast voor de bestuurder zwaarder is. Marktconforme transacties met aantoonbare tegenprestatie blijven legitiem.",
       "contentBrief": "Waarom partner en familie wettelijk als gelieerd gelden voor pauliana. Korte zin met verwijzing naar relevante wet (art. 7 Fw / bewijsvermoeden art. 43 Fw).",
       "suggestedLength": "short",
       "suggestedTone": "informational"
@@ -64,7 +64,7 @@
     "holding_bv_eigen": {
       "id": "holding_bv_eigen",
       "label": "Eigen holding-BV",
-      "context": "[LEGAL_PLACEHOLDER]",
+      "context": "Een holding-BV waarin de bestuurder zelf een belang heeft, valt onder het juridische groepsbegrip en wordt voor pauliana-doeleinden gezien als gelieerde partij. Artikel 43 Faillissementswet werkt het bewijsvermoeden uit.\n\nTransacties tussen werkmaatschappij en holding zijn niet per definitie verdacht. Wel moet documentatie aantonen dat het marktconforme transacties betrof: management-fee, dividenduitkering, doorbelasting van kosten, lening met zakelijke voorwaarden.",
       "contentBrief": "Holding-BV in eigen handen geldt als gelieerde partij. Verwijs naar groepsbegrip en bewijsvermoeden.",
       "suggestedLength": "short",
       "suggestedTone": "informational"
@@ -72,7 +72,7 @@
     "eigen_prive_vennootschap": {
       "id": "eigen_prive_vennootschap",
       "label": "Eigen privé-vennootschap",
-      "context": "[LEGAL_PLACEHOLDER]",
+      "context": "Andere vennootschappen waarin de bestuurder een direct of indirect belang heeft (mede-aandeelhouder, mede-bestuurder, of feitelijke zeggenschap) gelden als gelieerd voor pauliana-doeleinden. Curatoren onderzoeken specifiek vermogensverschuivingen tussen dergelijke groep-entiteiten.\n\nBij transacties tussen verschillende vennootschappen waarin de bestuurder betrokken is: zorg voor zakelijke onderbouwing, marktconforme prijzen, en correcte administratieve verwerking.",
       "contentBrief": "Andere vennootschap waar je zelf belang in hebt — telt als gelieerd. Korte uitleg.",
       "suggestedLength": "short",
       "suggestedTone": "informational"
@@ -80,7 +80,7 @@
     "mede_bestuurder": {
       "id": "mede_bestuurder",
       "label": "Mede-bestuurder",
-      "context": "[LEGAL_PLACEHOLDER]",
+      "context": "Transacties tussen mede-bestuurders van dezelfde rechtspersoon krijgen verhoogde aandacht. Mede-bestuurders hebben in beginsel informatie over de financiële situatie van de onderneming en kunnen niet eenvoudig \"wetenschap van faillissement\" weerleggen.\n\nBetalingen tussen mede-bestuurders (bijvoorbeeld terugbetaling van leningen, uitkoop bij vertrek) in de aanloop naar faillissement worden door curatoren standaard onderzocht.",
       "contentBrief": "Transacties met mede-bestuurders krijgen extra aandacht door curator. Korte uitleg.",
       "suggestedLength": "short",
       "suggestedTone": "informational"
@@ -88,7 +88,7 @@
     "werknemer_management": {
       "id": "werknemer_management",
       "label": "Werknemer in management",
-      "context": "[LEGAL_PLACEHOLDER]",
+      "context": "Werknemers in directe leidinggevende posities worden in praktijk soms als feitelijk-gelieerd beschouwd, vooral wanneer zij toegang hadden tot financiële informatie of betrokken waren bij operationele beslissingen.\n\nDe juridische status van \"gelieerd\" is voor reguliere werknemers minder hard dan voor familie of holdings. Maar bij management-personen die wetenschap hadden van de financiële situatie kan de curator argumenteren dat zij niet als onschuldige derde kunnen worden aangemerkt.\n\nAandachtspunt: salaris-betalingen en bonus-uitkeringen aan management vlak voor faillissement, vooral als deze afwijken van het reguliere patroon.",
       "contentBrief": "Wanneer een werknemer als gelieerd geldt — typisch managementlaag. Korte uitleg.",
       "suggestedLength": "short",
       "suggestedTone": "informational"
@@ -96,7 +96,7 @@
     "bevriend_ondernemer": {
       "id": "bevriend_ondernemer",
       "label": "Bevriende ondernemer (>5 jaar relatie)",
-      "context": "[LEGAL_PLACEHOLDER]",
+      "context": "Een langdurige zakelijke relatie (meer dan vijf jaar) maakt iemand niet wettelijk gelieerd in de zin van art. 7 Fw, maar kan in praktijk wel relevant zijn voor pauliana-onderzoek.\n\nCuratoren beoordelen of er sprake was van zodanige verstandhouding dat partijen feitelijk op de hoogte waren van elkaars financiële situatie. Bij langdurige nauwe samenwerking ligt de drempel voor \"wetenschap van benadeling\" lager dan bij een zakelijke vreemde.\n\nGeen automatisch bewijsvermoeden, wel verhoogde aandacht. Documenteer dat de transactie zakelijk gedreven was en niet bewust ten gunste van de bevriende ondernemer ten koste van andere crediteuren.",
       "contentBrief": "Lang-bestaande zakelijke vriendschap — niet wettelijk gelieerd maar wel aandachtspunt voor curator. Korte uitleg.",
       "suggestedLength": "short",
       "suggestedTone": "informational"
@@ -104,7 +104,7 @@
     "geen": {
       "id": "geen",
       "label": "Geen — neutrale derde",
-      "context": "[LEGAL_PLACEHOLDER]",
+      "context": "Bij transacties met neutrale derde partijen (geen familie, geen gelieerde vennootschap, geen mede-bestuurder, geen nauwe vriend) gelden de standaard pauliana-criteria zonder bewijsvermoeden.\n\nDe curator moet zelf aantonen dat:\n- De transactie de schuldeisers heeft benadeeld\n- Bij onverplichte rechtshandelingen: beide partijen wisten of behoorden te weten dat dit benadeling tot gevolg zou hebben\n- Bij verplichte handelingen (art. 47 Fw): wetenschap dat faillissement was aangevraagd of overleg om te bevoordelen\n\nDit betekent niet dat transacties met neutrale derden vrij van risico zijn, maar wel dat de bewijslast voor de curator zwaarder is.",
       "contentBrief": "Geen relatie — standaard pauliana-criteria gelden, geen bewijsvermoeden. Korte uitleg.",
       "suggestedLength": "short",
       "suggestedTone": "informational"
