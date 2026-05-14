@@ -495,10 +495,15 @@ function Step4BrandIp({
             </Field>
           </div>
         </div>
-        <p className="mt-3 text-xs text-muted-foreground">
-          {/* [LEGAL_PLACEHOLDER: scope-note bij IP-assets — patenten, merken en domeinnamen worden geregistreerd maar niet automatisch gewaardeerd in V1; aparte expert-waardering nodig. Korte zin, informatief. */}
-          Patenten, merken en domeinnamen tellen niet automatisch mee in de
-          waarde-schatting — daarvoor is een aparte IP-waardering nodig.
+        <p className="mt-3 text-xs text-muted-foreground leading-relaxed">
+          Patenten, geregistreerde merken en domeinnamen worden in deze stap
+          geregistreerd en meegenomen als IP-component in de waarde-schatting,
+          maar krijgen geen automatische individuele waardering. Een formele
+          IP-waardering vereist gespecialiseerde expertise (octrooi-gemachtigde,
+          merken-expert) die per asset de marktwaarde bepaalt op basis van
+          licentie-vergelijkingen, vervangingskosten of toekomstige
+          royalty-inkomsten. Voor een serieus verkooptraject of doorstart-bod
+          is een dergelijke aparte IP-waardering aanbevolen.
         </p>
       </div>
 
@@ -655,11 +660,19 @@ function ResultView({
           Disclaimer
         </p>
         <p className="text-sm text-muted-foreground leading-relaxed">
-          {/* [LEGAL_PLACEHOLDER: Tier 2 disclaimer voor waarde-tool — uitleg dat dit een schatting is, geen onafhankelijke waardering, geen rechten ontleenbaar, voor planning/oriëntatie. ~2-3 zinnen, neutrale toon. */}
-          Dit is een richtgetal op basis van de inputs die je hebt opgegeven —
-          geen onafhankelijke waardering. Voor een onderbouwd verkooptraject of
-          een formeel doorstartbod heb je een gespecialiseerde waarderings-
-          deskundige of accountant nodig.
+          Deze waarde-schatting is een richtgetal op basis van de door jou
+          opgegeven inputs en algemene branche-multipliers. Het is geen
+          onafhankelijke bedrijfswaardering en geen formele taxatie. Werkelijke
+          verkoopprijzen of doorstart-biedingen kunnen significant afwijken
+          door factoren die deze tool niet meeneemt: specifieke klant-relaties,
+          lopende contracten, marktomstandigheden, koper-specifieke synergie,
+          en de financiële conditie op moment van verkoop.
+        </p>
+        <p className="mt-3 text-sm text-muted-foreground leading-relaxed">
+          Voor een onderbouwd verkoop-traject of het opstellen van een
+          doorstart-bod is een gespecialiseerde waarderings-deskundige of
+          accountant aanbevolen. Aan deze tool kunnen geen rechten worden
+          ontleend.
         </p>
       </div>
 
