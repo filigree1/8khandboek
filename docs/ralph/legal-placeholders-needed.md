@@ -4,12 +4,25 @@ Master tracker per Ralph-brief. Every `[LEGAL_PLACEHOLDER]` in the codebase
 is listed here with its location, what content is needed, suggested length,
 and suggested tone.
 
-V1 status: **structure complete, content empty**. Source of truth for
-Tools 2 & 3 legal text is `/content/legal-factors/*.json`. Filling those
-JSON files (replacing the `[LEGAL_PLACEHOLDER]` strings while keeping the
-`contentBrief` / `suggestedLength` / `suggestedTone` fields as guidance)
-propagates automatically to all UI surfaces. The legal-gate and disclaimer
-copy is rendered from the same JSON.
+> ## ✅ STATUS: ALL 39 FILLED — pending advocate review (2026-05-14)
+>
+> Andre leverde alle juridische teksten aan; geïntegreerd op 2026-05-14.
+> Geen `[LEGAL_PLACEHOLDER]`-strings meer in de codebase (geverifieerd via
+> grep). Bronnen per tool/categorie: [docs/legal-sources.md](../legal-sources.md).
+>
+> **Volgende stap:** insolventie-advocaat reviewt de teksten post-launch
+> (binnen 30 dagen). Na review: status → APPROVED, ook in de
+> `/admin/legal-review` tracker. Tot dan staan de teksten live achter de
+> Tier-3 disclaimer met verplichte checkbox.
+>
+> Het onderstaande overzicht blijft staan als locatie-referentie per slot.
+
+V1 status: **structure complete, content FILLED (pending advocate review)**.
+Source of truth for Tools 2 & 3 legal text is `/content/legal-factors/*.json`.
+Filling those JSON files (replacing the `[LEGAL_PLACEHOLDER]` strings while
+keeping the `contentBrief` / `suggestedLength` / `suggestedTone` fields as
+guidance) propagates automatically to all UI surfaces. The legal-gate and
+disclaimer copy is rendered from the same JSON.
 
 Tool 1 (Waardeberekening) has no factor-JSON — its 2 placeholders are
 inline in the React component file.
@@ -127,8 +140,28 @@ Each `categories.{cat}.intro.context`:
 
 ## Coverage summary
 
-- **Tool 1:** 2 placeholders (inline in component)
-- **Tool 2:** 1 gate + 1 disclaimer + 4 factor contexts + 7 partij-type contexts = **13 JSON placeholders**
-- **Tool 3:** 1 gate + 1 disclaimer + 6 category intros + 16 factor contexts = **24 JSON placeholders**
+- **Tool 1:** 2 placeholders (inline in component) — ✅ FILLED
+- **Tool 2:** 1 gate (body+acceptLabel) + 1 disclaimer + 4 factor contexts + 7 partij-type contexts = **14 JSON placeholders** — ✅ FILLED
+- **Tool 3:** 1 gate (body+acceptLabel) + 1 disclaimer + 6 category intros + 16 factor contexts = **25 JSON placeholders** — ✅ FILLED
 
-Total: **39 placeholders** — all listed above with type-safe paths.
+Total: **41 tekst-slots** ingevuld (39 in JSON + 2 inline). De Ralph-brief
+sprak van "39 placeholders" — dat was de `[LEGAL_PLACEHOLDER]`-string-telling
+in de JSON-bestanden; de 2 inline component-placeholders komen daar bovenop.
+
+## Integration log — 2026-05-14
+
+Alle teksten geïntegreerd door de Ralph-agent op basis van Andre's levering:
+
+| Commit | Inhoud |
+|---|---|
+| `content: fill Tool 3 belastingdienst category legal text` | 7 velden (intro + 6 factoren) |
+| `content: fill Tool 3 remaining categories legal text` | 18 velden (preTool, postResult, 4 categorieën) |
+| `content: fill Tool 2 pauliana legal text` | 14 velden |
+| `content: fill Tool 1 inline legal text` | 2 inline placeholders in `waardeberekening-tool.tsx` |
+| `docs: add legal sources document` | `docs/legal-sources.md` + deze update |
+
+Verificatie na integratie: `grep -r "LEGAL_PLACEHOLDER"` op `content/` +
+`app/` levert nul resultaten (alleen nog referenties in dit tracker-doc en
+in `lib/tools/legal-factors.ts` waar de marker-constante is gedefinieerd).
+`tsc --noEmit` clean. `contentBrief` / `suggestedLength` / `suggestedTone`
+in de JSON-bestanden ongemoeid gelaten.
