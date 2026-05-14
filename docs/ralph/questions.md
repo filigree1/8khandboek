@@ -79,3 +79,27 @@ recentere + autoritatievere auth-gating beslissing ("geen anonieme tool-
 toegang, geen localStorage-fallback"). Een publieke demo-modus voor Tool 1
 is los werk (vereist het un-gaten van de route) en hoort in v1.1 als je het
 wilt.
+
+## 10. P2.6 — PDF gebruikt Helvetica, niet Inter — DECIDED
+
+De P2.6-spec noemt "platform branding (logo, colors)" en eerder is Inter de
+huis-typeface. `@react-pdf/renderer` heeft Inter niet ingebouwd; registreren
+vereist een remote `.ttf`-fetch op render-tijd (latency + failure-point bij
+elke PDF-generatie).
+
+**Beslissing (Ralph mode):** PDF's gebruiken react-pdf's ingebouwde Helvetica.
+De branding zit in het donkere headerblok, de merk-kleuren (`#1A1A1F`,
+`#C2410C`, cream) en de footer — niet in de typeface zelf. Render is
+geverifieerd (`%PDF-` output, italic werkt via Helvetica-Oblique).
+
+**Override mogelijk:** als je pixel-match met Inter wilt, kunnen we Inter
+lokaal als `.ttf` in de repo zetten en via `Font.register()` met een lokaal
+pad laden (geen remote fetch). Klein v1.1-taakje.
+
+## 11. P2.6 — PDF auth: 401 i.p.v. redirect — DECIDED
+
+De PDF-API (`/api/tools/[slug]/pdf`) is een route handler, geen page.
+`requireAuthRaw()` doet een `redirect()` die in route handlers een throw
+veroorzaakt. De route gebruikt daarom `getProfile()` direct en geeft een
+nette `401` terug als er geen sessie is. Functioneel identiek (alleen
+ingelogde users), maar correct voor het route-handler-pad.

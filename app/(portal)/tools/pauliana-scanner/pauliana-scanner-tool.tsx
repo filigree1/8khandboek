@@ -16,6 +16,7 @@ import {
   type SoortTransactie,
 } from "@/lib/tools/pauliana";
 import { saveToolResult } from "@/lib/tools/save";
+import { downloadToolPdf } from "@/lib/tools/download-pdf";
 import { LegalGate } from "@/components/portal/legal-gate";
 import { FactorAccordion, type FactorItem } from "@/components/portal/factor-accordion";
 import { FeedbackWidget } from "@/components/portal/feedback-widget";
@@ -557,7 +558,7 @@ function ResultView({
   const result = useMemo(() => computePauliana(inputs), [inputs]);
   const [filter, setFilter] = useState<GelieerdePartijType | "all">("all");
   const [saved, setSaved] = useState<"idle" | "saving" | "saved" | "error">("idle");
-  const [pdfStatus, setPdfStatus] = useState<"idle" | "queued">("idle");
+  const [pdfStatus, setPdfStatus] = useState<"idle" | "loading" | "error">("idle");
   const [, startTransition] = useTransition();
   const autoSavedRef = useRef(false);
 
@@ -653,17 +654,21 @@ function ResultView({
         </button>
         <button
           type="button"
+          disabled={pdfStatus === "loading"}
           onClick={() => {
-            setPdfStatus("queued");
-            window.setTimeout(() => setPdfStatus("idle"), 2200);
+            setPdfStatus("loading");
+            startTransition(async () => {
+              const r = await downloadToolPdf("pauliana-scanner", inputs);
+              setPdfStatus(r.ok ? "idle" : "error");
+            });
           }}
-          className="px-5 py-2.5 rounded-full border border-border text-sm font-medium hover:bg-muted transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="px-5 py-2.5 rounded-full border border-border text-sm font-medium hover:bg-muted transition disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
-          Download PDF
+          {pdfStatus === "loading" ? "PDF maken…" : "Download PDF"}
         </button>
-        {pdfStatus === "queued" && (
-          <span role="status" className="text-xs text-muted-foreground">
-            PDF-export volgt — niet in deze release beschikbaar.
+        {pdfStatus === "error" && (
+          <span role="status" className="text-xs text-destructive">
+            PDF-export mislukt. Probeer het opnieuw.
           </span>
         )}
       </div>
