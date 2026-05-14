@@ -24,7 +24,7 @@
       "intro": {
         "id": "belastingdienst_intro",
         "label": "Belastingdienst — categorie-context",
-        "context": "[LEGAL_PLACEHOLDER]",
+        "context": "Bestuurders van rechtspersonen kunnen persoonlijk aansprakelijk worden gesteld voor onbetaalde belastingschulden van de onderneming. De juridische basis hiervoor staat in artikel 36 Invorderingswet 1990.\n\nDeze aansprakelijkheid geldt voor specifieke belastingen: omzetbelasting (BTW), loonheffingen, accijnzen, kansspelbelasting en enkele verbruiksbelastingen. Vennootschapsbelasting (Vpb) en dividendbelasting vallen niet onder deze aansprakelijkheidsregel.\n\nDe kern van artikel 36 is de meldingsplicht betalingsonmacht. Als de onderneming niet kan betalen, moet de bestuurder dit melden aan de Belastingdienst binnen twee weken na de dag waarop de belasting had moeten worden betaald. Tijdige melding beschermt de bestuurder: de bewijslast voor aansprakelijkheid komt dan bij de Belastingdienst te liggen.\n\nBij niet-tijdige melding geldt een bewijsvermoeden (art. 36 lid 4 IW). Wettelijk wordt dan vermoed dat de niet-betaling aan de bestuurder te wijten is. De bestuurder kan dit vermoeden alleen weerleggen door dubbele bewijslast: hij moet bewijzen dat het niet aan hem te wijten is dat geen melding is gedaan, EN dat de niet-betaling niet aan hem te wijten is. Deze bewijslast is in de praktijk zeer moeilijk te vervullen.\n\nBelangrijk: tijdige melding voorkomt niet automatisch alle aansprakelijkheid. De Belastingdienst kan nog steeds aansprakelijkheid claimen als zij kan aantonen dat sprake was van kennelijk onbehoorlijk bestuur in de drie jaar voor de melding van betalingsonmacht.",
         "contentBrief": "Context-blok bovenaan categorie. Bestuurdersaansprakelijkheid voor belastingschulden (art. 36 Invorderingswet 1990), meldingsplicht betalingsonmacht, gevolg te late melding (bewijsvermoeden). Multi-paragraph. Informatief.",
         "suggestedLength": "long",
         "suggestedTone": "informational"
@@ -33,7 +33,7 @@
         "btw_open": {
           "id": "btw_open",
           "label": "Openstaande BTW-schuld",
-          "context": "[LEGAL_PLACEHOLDER]",
+          "context": "Openstaande omzetbelasting (BTW) valt onder de bestuurdersaansprakelijkheid van artikel 36 Invorderingswet 1990.\n\nAls BTW-aanslagen niet zijn betaald én de bestuurder heeft geen tijdige melding van betalingsonmacht gedaan, ontstaat het bewijsvermoeden dat de niet-betaling aan hem is toe te rekenen. Voor BTW geldt de meldingstermijn van 14 dagen na de uiterste betaaldatum.\n\nDit is een aandachtspunt voor gesprek met advocaat: welke aangiftes zijn open, welke termijnen golden, en is melding gedaan.",
           "contentBrief": "Waarom openstaande BTW relevant is voor bestuurdersaansprakelijkheid. Verwijs naar meldingsplicht art. 36 IW. ~2-3 zinnen.",
           "suggestedLength": "short",
           "suggestedTone": "informational"
@@ -41,7 +41,7 @@
         "loonheffing_open": {
           "id": "loonheffing_open",
           "label": "Openstaande loonheffing",
-          "context": "[LEGAL_PLACEHOLDER]",
+          "context": "Loonheffing (loonbelasting plus premies volksverzekeringen) valt onder de bestuurdersaansprakelijkheid van artikel 36 Invorderingswet 1990, net als BTW.\n\nOpenstaande loonheffingen kunnen tot persoonlijke aansprakelijkheid leiden als geen tijdige melding van betalingsonmacht is gedaan. De meldingstermijn van 14 dagen geldt per aangiftetijdvak afzonderlijk.\n\nLoonheffing-schulden zijn vaak omvangrijker dan BTW-schulden omdat zij maandelijks of vierwekelijks ontstaan. Bestuurders onderschatten soms hoe snel deze posten oplopen in de aanloop naar faillissement.",
           "contentBrief": "Loonheffing is een van de belasting-categorieën die bestuurder persoonlijk raakt bij niet-betaling + niet-melding. ~2-3 zinnen.",
           "suggestedLength": "short",
           "suggestedTone": "informational"
@@ -49,7 +49,7 @@
         "andere_belasting_open": {
           "id": "andere_belasting_open",
           "label": "Andere belastingschuld",
-          "context": "[LEGAL_PLACEHOLDER]",
+          "context": "Niet alle belastingschulden vallen onder de bestuurdersaansprakelijkheid van artikel 36 Invorderingswet 1990. De regeling is beperkt tot:\n\n- Omzetbelasting (BTW)\n- Loonheffingen\n- Accijnzen\n- Kansspelbelasting\n- Verbruiksbelasting van alcoholvrije dranken, pruim- en snuiftabak\n- Milieubelasting\n\nVennootschapsbelasting (Vpb), dividendbelasting en inkomstenbelasting vallen niet onder deze persoonlijke aansprakelijkheidsregel. Dat betekent niet dat deze schulden onbelangrijk zijn - zij blijven gewone vorderingen op de vennootschap - maar de specifieke bestuurdersaansprakelijkheid van artikel 36 geldt er niet voor.\n\nVoor andere belastingsoorten dan de bovengenoemde lijst: bespreek met advocaat onder welk juridisch kader eventuele persoonlijke betrokkenheid wordt beoordeeld.",
           "contentBrief": "Andere belasting-soorten (Vpb, dividendbelasting, etc.). Korte uitleg en verwijzing naar meldingsplicht.",
           "suggestedLength": "short",
           "suggestedTone": "informational"
@@ -57,7 +57,7 @@
         "melding_niet_gedaan": {
           "id": "melding_niet_gedaan",
           "label": "Geen melding betalingsonmacht gedaan",
-          "context": "[LEGAL_PLACEHOLDER]",
+          "context": "Dit is een kritische factor in bestuurdersaansprakelijkheid voor belastingschulden.\n\nAls geen melding van betalingsonmacht is gedaan binnen 14 dagen na de uiterste betaaldatum, geldt op grond van artikel 36 lid 4 Invorderingswet 1990 een bewijsvermoeden. Het wordt wettelijk vermoed dat het niet-betalen van de belasting aan de bestuurder is toe te rekenen.\n\nDit bewijsvermoeden is zeer moeilijk te weerleggen. De bestuurder moet aan dubbele bewijslast voldoen:\n\n1. Hij moet bewijzen dat het niet aan hem te wijten is dat geen melding is gedaan. Dit kan bijvoorbeeld het geval zijn bij ziekte, onkundigheid van een nieuwe bestuurder, of andere objectief verschoonbare omstandigheden.\n\n2. Daarnaast moet hij bewijzen dat de niet-betaling van de belasting niet aan hem te wijten is. Dit vereist aantonen dat de onderneming geen middelen had om te betalen door omstandigheden buiten de invloed van de bestuurder.\n\nDe Hoge Raad heeft in vaste jurisprudentie deze dubbele bewijslast bevestigd. In de praktijk slaagt de bestuurder zelden in deze bewijslast.\n\nWat dit niet betekent: automatische volledige aansprakelijkheid. Wat dit wel betekent: een sterk wettelijk vermoeden dat in de meeste gevallen leidt tot persoonlijke aansprakelijkheid voor de openstaande schulden.\n\nSchakel onmiddellijk een insolventie-advocaat in. Mogelijke verdedigingsroutes (verschoonbare omstandigheden, materiële niet-aansprakelijkheid) vereisen onmiddellijke documentatie en strategische voorbereiding.",
           "contentBrief": "Niet melden binnen 14 dagen → bewijsvermoeden van kennelijk onbehoorlijk bestuur. KRITISCHE factor. NIET zeggen '100% aansprakelijk' — wel uitleggen het bewijsvermoeden + omkering bewijslast. Multi-paragraph.",
           "suggestedLength": "long",
           "suggestedTone": "warning"
@@ -65,7 +65,7 @@
         "melding_tijdig": {
           "id": "melding_tijdig",
           "label": "Tijdig gemeld (<14 dagen)",
-          "context": "[LEGAL_PLACEHOLDER]",
+          "context": "Tijdige melding van betalingsonmacht binnen 14 dagen na de uiterste betaaldatum (art. 36 lid 1 IW 1990) versterkt de positie van de bestuurder aanzienlijk.\n\nBij tijdige melding ligt de bewijslast voor aansprakelijkheid bij de Belastingdienst. Zij moet aantonen dat sprake was van kennelijk onbehoorlijk bestuur in de drie jaar voorafgaand aan de melding, en dat dit een belangrijke oorzaak was van de niet-betaling.\n\nBelangrijk: tijdige melding biedt geen volledige immuniteit. De Belastingdienst kan nog steeds met succes aansprakelijkheid claimen als zij kennelijk onbehoorlijk bestuur kan aantonen. Voorbeelden hiervan: opzettelijk doorgaan met een verlieslatende exploitatie zonder reëel uitzicht op verbetering, structureel achterhouden van administratie, of bewuste benadeling van fiscus boven andere crediteuren.\n\nBewaar bewijs van tijdige melding zorgvuldig: ontvangstbevestiging, datum van indiening, kopie van het meldingsformulier.",
           "contentBrief": "Tijdige melding beschermt bestuurder — bewijslast verschuift terug naar fiscus. Korte uitleg.",
           "suggestedLength": "short",
           "suggestedTone": "informational"
@@ -73,7 +73,7 @@
         "melding_te_laat": {
           "id": "melding_te_laat",
           "label": "Te laat gemeld (>14 dagen)",
-          "context": "[LEGAL_PLACEHOLDER]",
+          "context": "Te late melding van betalingsonmacht (later dan 14 dagen na de uiterste betaaldatum) heeft significante juridische gevolgen.\n\nOp grond van artikel 36 lid 4 Invorderingswet 1990 geldt dan grotendeels hetzelfde bewijsvermoeden als bij het volledig ontbreken van melding: vermoed wordt dat de niet-betaling aan de bestuurder is toe te rekenen.\n\nEr is wel een belangrijke nuance ten opzichte van géén melding: bij te late melding kan de bestuurder mogelijk aantonen dat de melding nog binnen redelijke termijn na het ontdekken van de betalingsonmacht is gedaan. Bijvoorbeeld bij ziekte van de bestuurder of overdracht van administratie tussen bestuurders.\n\nDe bewijslast blijft echter zwaar. Voor de periode tussen \"moest zijn gemeld\" en \"is gemeld\" geldt het vermoeden vrijwel onverkort. De Hoge Raad heeft in meerdere arresten benadrukt dat de meldingsplicht een hard recht is, niet een vormvoorschrift.\n\nWat te doen:\n- Documenteer waarom melding niet binnen 14 dagen heeft kunnen gebeuren\n- Doe alsnog de melding zo snel mogelijk indien dit nog niet is gebeurd\n- Bespreek met advocaat of er gronden zijn voor verdediging (verschoonbaarheid)",
           "contentBrief": "Te late melding heeft consequenties — bewijsvermoeden geldt grotendeels. Geen 'volledig aansprakelijk' — wel uitleg wat bewijsvermoeden inhoudt. Multi-paragraph.",
           "suggestedLength": "long",
           "suggestedTone": "warning"
