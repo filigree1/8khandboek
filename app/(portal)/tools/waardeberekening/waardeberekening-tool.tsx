@@ -1,6 +1,7 @@
 "use client";
 
-import { useMemo, useState, useTransition } from "react";
+import { useEffect, useMemo, useRef, useState, useTransition } from "react";
+import Link from "next/link";
 import {
   BRANCHES,
   ACTIVA_CATEGORIES,
@@ -28,8 +29,14 @@ function formatEur(n: number): string {
   }).format(Math.round(n));
 }
 
-export function WaardeberekeningTool() {
-  const [inputs, setInputs] = useState<WaardeInputs>(() => makeDefaultWaardeInputs());
+export function WaardeberekeningTool({
+  initialInputs,
+}: {
+  initialInputs?: WaardeInputs;
+}) {
+  const [inputs, setInputs] = useState<WaardeInputs>(
+    () => initialInputs ?? makeDefaultWaardeInputs(),
+  );
   const [step, setStep] = useState<Step>(1);
 
   function patch<K extends keyof WaardeInputs>(key: K, value: WaardeInputs[K]) {
@@ -556,23 +563,32 @@ function ResultView({
   const [saved, setSaved] = useState<"idle" | "saving" | "saved" | "error">("idle");
   const [pdfStatus, setPdfStatus] = useState<"idle" | "queued">("idle");
   const [, startTransition] = useTransition();
+  const autoSavedRef = useRef(false);
 
-  function save() {
+  // Auto-save: elke keer dat de result-view mount, bewaren we de run in
+  // de historie. De ref voorkomt dubbele insert door React strict-mode.
+  useEffect(() => {
+    if (autoSavedRef.current) return;
+    autoSavedRef.current = true;
     setSaved("saving");
     startTransition(async () => {
-      const res = await saveToolResult("waardeberekening", inputs, {
-        goodwill_total: result.goodwill.total,
-        scenario_liquidatie: result.scenarios.liquidatie.total,
-        scenario_distress: result.scenarios.distressSale.total,
-        scenario_healthy: result.scenarios.healthyExit.total,
-        doorstart_min: result.doorstartBod.min,
-        doorstart_fair: result.doorstartBod.fair,
-        doorstart_max: result.doorstartBod.max,
-      });
+      const res = await saveToolResult(
+        "waardeberekening",
+        inputs,
+        {
+          goodwill_total: result.goodwill.total,
+          scenario_liquidatie: result.scenarios.liquidatie.total,
+          scenario_distress: result.scenarios.distressSale.total,
+          scenario_healthy: result.scenarios.healthyExit.total,
+          doorstart_min: result.doorstartBod.min,
+          doorstart_fair: result.doorstartBod.fair,
+          doorstart_max: result.doorstartBod.max,
+        },
+        { toolVersion: "v1" },
+      );
       setSaved(res.ok ? "saved" : "error");
-      if (res.ok) window.setTimeout(() => setSaved("idle"), 2000);
     });
-  }
+  }, [inputs, result]);
 
   return (
     <div className="space-y-8">
@@ -656,20 +672,6 @@ function ResultView({
         </button>
         <button
           type="button"
-          onClick={save}
-          className="px-5 py-2.5 rounded-full bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 transition disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-          disabled={saved === "saving"}
-        >
-          {saved === "saving"
-            ? "Opslaan…"
-            : saved === "saved"
-            ? "Opgeslagen"
-            : saved === "error"
-            ? "Opslaan mislukt"
-            : "Bewaar deze projectie"}
-        </button>
-        <button
-          type="button"
           onClick={() => {
             setPdfStatus("queued");
             window.setTimeout(() => setPdfStatus("idle"), 2200);
@@ -684,6 +686,23 @@ function ResultView({
           </span>
         )}
       </div>
+
+      <p role="status" className="text-xs text-muted-foreground">
+        {saved === "saving" && "Opslaan in je historie…"}
+        {saved === "saved" && (
+          <>
+            ✓ Automatisch opgeslagen in je{" "}
+            <Link
+              href="/tools/waardeberekening/historie"
+              className="underline hover:text-foreground"
+            >
+              historie
+            </Link>
+          </>
+        )}
+        {saved === "error" &&
+          "Opslaan in historie mislukt — je resultaat blijft hier wel zichtbaar."}
+      </p>
     </div>
   );
 }

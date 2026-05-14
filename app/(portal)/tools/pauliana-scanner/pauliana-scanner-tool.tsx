@@ -1,6 +1,7 @@
 "use client";
 
-import { useMemo, useState, useTransition, useRef } from "react";
+import { useEffect, useMemo, useState, useTransition, useRef } from "react";
+import Link from "next/link";
 import {
   GELIEERDE_PARTIJ_TYPES,
   SOORT_TRANSACTIE_TYPES,
@@ -35,18 +36,32 @@ function formatEur(n: number): string {
   }).format(Math.round(n));
 }
 
-export function PaulianaScannerTool() {
+export function PaulianaScannerTool({
+  initialInputs,
+}: {
+  initialInputs?: PaulianaInputs;
+}) {
   return (
     <LegalGate toolSlug="pauliana-scanner" gate={PAULIANA_CONFIG.preTool}>
-      <PaulianaScannerInner />
+      <PaulianaScannerInner initialInputs={initialInputs} />
     </LegalGate>
   );
 }
 
-function PaulianaScannerInner() {
-  const [flow, setFlow] = useState<PaulianaFlow | null>(null);
-  const [referenceDate, setReferenceDate] = useState<string>(todayIso());
-  const [transactions, setTransactions] = useState<PaulianaTransaction[]>([]);
+function PaulianaScannerInner({
+  initialInputs,
+}: {
+  initialInputs?: PaulianaInputs;
+}) {
+  const [flow, setFlow] = useState<PaulianaFlow | null>(
+    initialInputs?.flow ?? null,
+  );
+  const [referenceDate, setReferenceDate] = useState<string>(
+    initialInputs?.referenceDate ?? todayIso(),
+  );
+  const [transactions, setTransactions] = useState<PaulianaTransaction[]>(
+    initialInputs?.transactions ?? [],
+  );
   const [stage, setStage] = useState<Stage>("setup");
 
   if (!flow) {
@@ -544,24 +559,33 @@ function ResultView({
   const [saved, setSaved] = useState<"idle" | "saving" | "saved" | "error">("idle");
   const [pdfStatus, setPdfStatus] = useState<"idle" | "queued">("idle");
   const [, startTransition] = useTransition();
+  const autoSavedRef = useRef(false);
 
   const filteredRows = useMemo(() => {
     if (filter === "all") return result.rows;
     return result.rows.filter((r) => r.factors.gelieerdePartij.type === filter);
   }, [result.rows, filter]);
 
-  function save() {
+  // Auto-save: bij het tonen van de result-view wordt de scan in de historie
+  // bewaard. De ref voorkomt dubbele insert door React strict-mode.
+  useEffect(() => {
+    if (autoSavedRef.current) return;
+    autoSavedRef.current = true;
     setSaved("saving");
     startTransition(async () => {
-      const res = await saveToolResult("pauliana-scanner", inputs, {
-        transactions_analyzed: result.transactionsAnalyzed,
-        has_any_gelieerd: result.hasAnyGelieerd,
-        period_expanded_to_3_years: result.periodExpandedTo3Years,
-      });
+      const res = await saveToolResult(
+        "pauliana-scanner",
+        inputs,
+        {
+          transactions_analyzed: result.transactionsAnalyzed,
+          has_any_gelieerd: result.hasAnyGelieerd,
+          period_expanded_to_3_years: result.periodExpandedTo3Years,
+        },
+        { toolVersion: "v1" },
+      );
       setSaved(res.ok ? "saved" : "error");
-      if (res.ok) window.setTimeout(() => setSaved("idle"), 2000);
     });
-  }
+  }, [inputs, result]);
 
   return (
     <div className="space-y-8">
@@ -629,20 +653,6 @@ function ResultView({
         </button>
         <button
           type="button"
-          onClick={save}
-          disabled={saved === "saving"}
-          className="px-5 py-2.5 rounded-full bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 transition disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-        >
-          {saved === "saving"
-            ? "Opslaan…"
-            : saved === "saved"
-            ? "Opgeslagen"
-            : saved === "error"
-            ? "Opslaan mislukt"
-            : "Bewaar scan"}
-        </button>
-        <button
-          type="button"
           onClick={() => {
             setPdfStatus("queued");
             window.setTimeout(() => setPdfStatus("idle"), 2200);
@@ -657,6 +667,23 @@ function ResultView({
           </span>
         )}
       </div>
+
+      <p role="status" className="text-xs text-muted-foreground">
+        {saved === "saving" && "Opslaan in je historie…"}
+        {saved === "saved" && (
+          <>
+            ✓ Automatisch opgeslagen in je{" "}
+            <Link
+              href="/tools/pauliana-scanner/historie"
+              className="underline hover:text-foreground"
+            >
+              historie
+            </Link>
+          </>
+        )}
+        {saved === "error" &&
+          "Opslaan in historie mislukt — je resultaat blijft hier wel zichtbaar."}
+      </p>
 
       {isFeedbackEnabledFor("pauliana-scanner") && (
         <FeedbackWidget toolSlug="pauliana-scanner" />

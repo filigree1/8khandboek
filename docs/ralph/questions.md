@@ -50,3 +50,32 @@ Existing tools require auth via `requireAuth()`. Following same pattern for the 
 Brief specs a pre-tool modal with `[LEGAL_PLACEHOLDER]` and mandatory checkbox for Tools 2 and 3 (entry gate). Built as `<LegalGate>` component with localStorage persistence per-tool (so users don't re-accept on every visit). Placeholder text + check copy is `[LEGAL_PLACEHOLDER]`.
 
 **No action needed** unless you want session-only acceptance (no persistence).
+
+## 8. P1.4 — tool_results kolom-naming deviation — DECIDED
+
+De P1.4-spec schetste een vers `tool_results`-schema met `tool_slug` /
+`inputs_json` / `outputs_json`. De tabel bestaat al (migration 001) met
+`tool_name` / `inputs` / `outputs` en wordt door `save.ts` + 6 tool-
+componenten gebruikt.
+
+**Beslissing (Ralph mode):** bestaande kolomnamen behouden, alleen de vier
+nieuwe kolommen toegevoegd (`legal_disclaimer_version`,
+`legal_disclaimer_accepted_at`, `tool_version`, `updated_at`). Renamen zou
+een breaking change zijn zonder functioneel voordeel. Migration-comment +
+DECISIONS.md leggen dit vast.
+
+**Override mogelijk:** als je toch de `_json`-naming wilt, zeg het — dan
+komt er een rename-migration + aanpassing van `save.ts` en de tool-saves.
+
+## 9. P1.4 — localStorage-fallback voor niet-auth users — OVERGESLAGEN
+
+De P1.4-spec noemde "use localStorage as fallback if user not authenticated
+(for Tool 1 demo mode)". Maar alle tool-routes zitten achter `requireAuth()`
+in hun `page.tsx` — een niet-ingelogde user bereikt de tool nooit. De
+fallback-tak zou dode code zijn.
+
+**Beslissing (Ralph mode):** localStorage-fallback overgeslagen, conform de
+recentere + autoritatievere auth-gating beslissing ("geen anonieme tool-
+toegang, geen localStorage-fallback"). Een publieke demo-modus voor Tool 1
+is los werk (vereist het un-gaten van de route) en hoort in v1.1 als je het
+wilt.

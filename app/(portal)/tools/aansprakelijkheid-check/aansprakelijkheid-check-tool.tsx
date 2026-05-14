@@ -1,6 +1,7 @@
 "use client";
 
-import { useId, useMemo, useState, useTransition } from "react";
+import { useEffect, useId, useMemo, useRef, useState, useTransition } from "react";
+import Link from "next/link";
 import {
   detectAansprakelijkheid,
   makeDefaultAansprakelijkheidInputs,
@@ -31,17 +32,25 @@ const STEPS: { n: Exclude<Step, "result">; label: string; cat: CategoryId }[] = 
   { n: 6, label: "Sociale premies", cat: "sociale_premies_uwv" },
 ];
 
-export function AansprakelijkheidCheckTool() {
+export function AansprakelijkheidCheckTool({
+  initialInputs,
+}: {
+  initialInputs?: AansprakelijkheidInputs;
+}) {
   return (
     <LegalGate toolSlug="aansprakelijkheid-check" gate={AANSPRAKELIJKHEID_CONFIG.preTool}>
-      <AansprakelijkheidCheckInner />
+      <AansprakelijkheidCheckInner initialInputs={initialInputs} />
     </LegalGate>
   );
 }
 
-function AansprakelijkheidCheckInner() {
-  const [inputs, setInputs] = useState<AansprakelijkheidInputs>(() =>
-    makeDefaultAansprakelijkheidInputs(),
+function AansprakelijkheidCheckInner({
+  initialInputs,
+}: {
+  initialInputs?: AansprakelijkheidInputs;
+}) {
+  const [inputs, setInputs] = useState<AansprakelijkheidInputs>(
+    () => initialInputs ?? makeDefaultAansprakelijkheidInputs(),
   );
   const [step, setStep] = useState<Step>(1);
 
@@ -654,6 +663,7 @@ function ResultView({
   const [saved, setSaved] = useState<"idle" | "saving" | "saved" | "error">("idle");
   const [pdfStatus, setPdfStatus] = useState<"idle" | "queued">("idle");
   const [, startTransition] = useTransition();
+  const autoSavedRef = useRef(false);
 
   const totalFactorsYes = useMemo(
     () =>
@@ -672,22 +682,30 @@ function ResultView({
     [detection],
   );
 
-  function save() {
+  // Auto-save: bij het tonen van de result-view wordt de run in de historie
+  // bewaard. De ref voorkomt dubbele insert door React strict-mode.
+  useEffect(() => {
+    if (autoSavedRef.current) return;
+    autoSavedRef.current = true;
     setSaved("saving");
     startTransition(async () => {
       const factorCounts: Record<string, number> = {};
       for (const [cat, list] of Object.entries(detection.byCategory)) {
         factorCounts[cat] = list.filter((f) => f.state === "yes").length;
       }
-      const res = await saveToolResult("aansprakelijkheid-check", inputs, {
-        total_factors_yes: totalFactorsYes,
-        total_factors_unknown: totalUnknown,
-        per_category: factorCounts,
-      });
+      const res = await saveToolResult(
+        "aansprakelijkheid-check",
+        inputs,
+        {
+          total_factors_yes: totalFactorsYes,
+          total_factors_unknown: totalUnknown,
+          per_category: factorCounts,
+        },
+        { toolVersion: "v1" },
+      );
       setSaved(res.ok ? "saved" : "error");
-      if (res.ok) window.setTimeout(() => setSaved("idle"), 2000);
     });
-  }
+  }, [inputs, detection, totalFactorsYes, totalUnknown]);
 
   return (
     <div className="space-y-8">
@@ -748,20 +766,6 @@ function ResultView({
         </button>
         <button
           type="button"
-          onClick={save}
-          disabled={saved === "saving"}
-          className="px-5 py-2.5 rounded-full bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 transition disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-        >
-          {saved === "saving"
-            ? "Opslaan…"
-            : saved === "saved"
-            ? "Opgeslagen"
-            : saved === "error"
-            ? "Opslaan mislukt"
-            : "Bewaar check"}
-        </button>
-        <button
-          type="button"
           onClick={() => {
             setPdfStatus("queued");
             window.setTimeout(() => setPdfStatus("idle"), 2200);
@@ -776,6 +780,23 @@ function ResultView({
           </span>
         )}
       </div>
+
+      <p role="status" className="text-xs text-muted-foreground">
+        {saved === "saving" && "Opslaan in je historie…"}
+        {saved === "saved" && (
+          <>
+            ✓ Automatisch opgeslagen in je{" "}
+            <Link
+              href="/tools/aansprakelijkheid-check/historie"
+              className="underline hover:text-foreground"
+            >
+              historie
+            </Link>
+          </>
+        )}
+        {saved === "error" &&
+          "Opslaan in historie mislukt — je resultaat blijft hier wel zichtbaar."}
+      </p>
 
       {isFeedbackEnabledFor("aansprakelijkheid-check") && (
         <FeedbackWidget toolSlug="aansprakelijkheid-check" />

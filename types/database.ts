@@ -71,7 +71,11 @@ export interface ToolResult {
   tool_name: string;
   inputs: Record<string, unknown>;
   outputs: Record<string, unknown>;
+  tool_version: string;
+  legal_disclaimer_version: string | null;
+  legal_disclaimer_accepted_at: string | null;
   created_at: string;
+  updated_at: string;
 }
 
 export interface ToolFeedback {

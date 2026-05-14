@@ -1,10 +1,27 @@
+import Link from "next/link";
 import { requireAuth } from "@/lib/supabase/profile";
+import { getToolResult } from "@/lib/tools/save";
+import type { AansprakelijkheidInputs } from "@/lib/tools/aansprakelijkheid";
 import { AansprakelijkheidCheckTool } from "./aansprakelijkheid-check-tool";
 
 export const metadata = { title: "Aansprakelijkheid-quickcheck" };
 
-export default async function AansprakelijkheidCheckPage() {
+export default async function AansprakelijkheidCheckPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ restore?: string }>;
+}) {
   await requireAuth();
+  const params = await searchParams;
+
+  let initialInputs: AansprakelijkheidInputs | undefined;
+  if (params.restore) {
+    const { result } = await getToolResult(params.restore);
+    if (result && result.tool_name === "aansprakelijkheid-check") {
+      initialInputs = result.inputs as unknown as AansprakelijkheidInputs;
+    }
+  }
+
   return (
     <div className="max-w-4xl">
       <p className="text-eyebrow text-primary mb-3">Tool</p>
@@ -16,8 +33,16 @@ export default async function AansprakelijkheidCheckPage() {
         welke factoren op jouw situatie van toepassing zijn — geen score,
         geen verdict. Iets om mee naar een advocaat te nemen.
       </p>
+      <p className="mt-2 text-sm text-muted-foreground">
+        <Link
+          href="/tools/aansprakelijkheid-check/historie"
+          className="underline hover:text-foreground"
+        >
+          Bekijk je opgeslagen checks
+        </Link>
+      </p>
       <div className="mt-10">
-        <AansprakelijkheidCheckTool />
+        <AansprakelijkheidCheckTool initialInputs={initialInputs} />
       </div>
     </div>
   );
