@@ -3,15 +3,15 @@
 
   "preTool": {
     "title": "Voor je begint — lees dit eerst",
-    "body": "[LEGAL_PLACEHOLDER]",
-    "acceptLabel": "[LEGAL_PLACEHOLDER]",
+    "body": "Deze tool helpt je inzicht te krijgen in factoren die kunnen leiden tot persoonlijke bestuurdersaansprakelijkheid. Het gaat om zes categorieën: belastingschulden, persoonlijke borgstellingen, onbehoorlijk bestuur, pensioenpremies, hoofdelijke aansprakelijkheid en sociale premies UWV.\n\nBestuurdersaansprakelijkheid is juridisch complex. Verschillende wetten en wetsartikelen zijn van toepassing, waaronder artikel 2:248 BW (onbehoorlijk bestuur), artikel 36 Invorderingswet 1990 (belasting-meldingsplicht), artikel 23 Wet Bpf 2000 (pensioenpremies) en artikel 60 Invorderingswet 1990 (sociale premies).\n\nWat deze tool wel doet:\n- Op basis van jouw antwoorden detecteren welke factoren aanwezig zijn\n- Per factor de juridische context geven met verwijzing naar relevante wetten\n- Aandachtspunten markeren voor gesprek met advocaat of curator\n\nWat deze tool niet doet:\n- Geen juridisch advies of beoordeling van jouw specifieke situatie\n- Geen uitspraak of je daadwerkelijk aansprakelijk bent\n- Geen kwantitatieve risico-score\n\nDe aanwezigheid van een factor betekent niet automatisch aansprakelijkheid. Het is een aandachtspunt dat in samenhang met andere omstandigheden moet worden beoordeeld door een insolventie-advocaat.\n\nDoor verder te klikken bevestig je dat je dit hebt begrepen en dat je voor je specifieke situatie een advocaat zult raadplegen.",
+    "acceptLabel": "Ik begrijp dat deze tool factoren detecteert en geen juridisch advies geeft. Ik zal voor mijn specifieke situatie een insolventie-advocaat raadplegen.",
     "contentBrief": "Aansprakelijkheid legal-context introductie. Complexiteit van bestuurdersaansprakelijkheid (art. 2:248 BW, art. 36 IW '90, art. 23 Wpf, hoofdelijke aansprakelijkheid, borgstellingen). Wat deze tool doet (factor-detectie per categorie) en niet doet (geen verdict, geen advies). Mandatory checkbox onderaan. Body: ~200 woorden, neutrale toon. Title kan blijven."
   },
 
   "postResult": {
     "disclaimer": {
       "title": "Wat dit resultaat wel en niet zegt",
-      "body": "[LEGAL_PLACEHOLDER]",
+      "body": "Deze tool toont welke factoren in jouw antwoorden aanwezig zijn. De aanwezigheid van factoren is een aandachtspunt, geen verdict over aansprakelijkheid.\n\nCuratoren en rechters beoordelen bestuurdersaansprakelijkheid in samenhang: zij wegen factoren tegen elkaar af, kijken naar context, intentie en gehele bedrijfsvoering. Eén factor in isolatie geeft geen volledig beeld.\n\nPer categorie waar factoren zijn gedetecteerd: bespreek dit met een insolventie-advocaat voordat je verdere stappen zet. De advocaat kan jouw specifieke situatie beoordelen tegen actuele wetgeving en jurisprudentie, en je adviseren over eventuele verdedigingsmogelijkheden zoals disculpatie (art. 2:248 lid 3 BW) of weerlegging van bewijsvermoedens.\n\nAan deze tool kunnen geen rechten worden ontleend.",
       "acceptLabel": "Ik begrijp het",
       "contentBrief": "Tier-3 disclaimer. Aanwezigheid van factoren betekent niet aansprakelijkheid — alleen aandachtspunten voor advocaat-gesprek. Geen score. ~3-5 zinnen, feitelijk."
     }
@@ -87,7 +87,7 @@
       "intro": {
         "id": "borgstellingen_intro",
         "label": "Borgstellingen — categorie-context",
-        "context": "[LEGAL_PLACEHOLDER]",
+        "context": "Persoonlijke borgstellingen zijn overeenkomsten waarbij de bestuurder zich persoonlijk verbindt om schulden van de onderneming te voldoen indien de onderneming dat niet doet. Banken, leasemaatschappijen en grote leveranciers vragen vaak om persoonlijke borgstelling als voorwaarde voor krediet of leveringscontracten.\n\nEen borgstelling wordt opeisbaar zodra de hoofdschuldenaar (de onderneming) in verzuim is. Bij faillissement is dat verzuim per definitie ingetreden. De crediteur kan dan rechtstreeks bij de bestuurder aankloppen voor de openstaande vordering.\n\nDe omvang van persoonlijke borgstellingen kan groot zijn: financieringen van honderdduizenden euro's, lease-contracten over meerdere jaren, of garanties richting grote leveranciers. Veel bestuurders onderschatten hoeveel verplichtingen ze persoonlijk hebben getekend in de loop van jaren.\n\nBelangrijk: persoonlijke borgstellingen blijven bestaan na het faillissement van de BV. De curator kan de borgstelling niet \"wegstrepen\" - het is een persoonlijke verbintenis tussen bestuurder en crediteur. Wel kan vaak onderhandeld worden over een afkoopsom of betalingsregeling.",
         "contentBrief": "Persoonlijke borgstellingen — wat ze zijn, wanneer ze opeisbaar worden, en hoe ze interageren met faillissement-procedure. Multi-paragraph. Informatief.",
         "suggestedLength": "long",
         "suggestedTone": "informational"
@@ -96,7 +96,7 @@
         "borgstelling_aanwezig": {
           "id": "borgstelling_aanwezig",
           "label": "Persoonlijke borgstelling aanwezig",
-          "context": "[LEGAL_PLACEHOLDER]",
+          "context": "De aanwezigheid van persoonlijke borgstellingen betekent dat de bestuurder een direct privé-financieel risico draagt buiten de faillissement-procedure om.\n\nInventariseer alle getekende borgstellingen: bankfinancieringen, leasecontracten, leverancierskredieten, huurovereenkomsten. Bewaar kopieën van de oorspronkelijke overeenkomsten. De hoogte van het risico is meestal maximaal het bedrag dat openstaat, niet het oorspronkelijke krediet.\n\nBespreek met een insolventie-advocaat: welke borgstellingen kunnen mogelijk worden bestreden (vormgebreken, dwaling, misbruik van omstandigheden), welke vragen om actieve onderhandeling met crediteur, en wat de strategie is voor de borgstellingen die hard staan.",
           "contentBrief": "Aanwezigheid van borgstelling — wat dit betekent voor privé-positie. ~3-4 zinnen.",
           "suggestedLength": "medium",
           "suggestedTone": "informational"
@@ -104,7 +104,7 @@
         "borgstelling_opeisbaar": {
           "id": "borgstelling_opeisbaar",
           "label": "Borgstelling opeisbaar",
-          "context": "[LEGAL_PLACEHOLDER]",
+          "context": "Een borgstelling wordt opeisbaar zodra de hoofdschuldenaar in verzuim is. Bij faillissement van de onderneming is dit verzuim automatisch ingetreden voor alle openstaande contractuele verplichtingen.\n\nWat dit betekent in praktijk:\n- Bank kan persoonlijke vermogensbestanddelen aanspreken\n- Leasemaatschappij kan persoonlijke betaling vorderen voor resterende contractduur\n- Leverancier kan privé-betaling vorderen voor openstaande facturen\n\nCrediteuren met opeisbare borgstellingen hebben vaak voorkeur voor onderhandeling boven juridische procedure. Een redelijk gestructureerd voorstel met betalingsregeling kan veel claim-druk wegnemen.\n\nVoor strategie: insolventie-advocaat kan inschatten welke crediteuren bereid zijn tot afkoopsom (vaak 30-60% van openstaand bedrag bij directe betaling) en welke vasthouden aan volledige claim.",
           "contentBrief": "Opeisbaar = bank/crediteur kan claimen. Uitleg gevolgen, mogelijke onderhandeling. Paragraph.",
           "suggestedLength": "medium",
           "suggestedTone": "warning"
@@ -118,7 +118,7 @@
       "intro": {
         "id": "onbehoorlijk_bestuur_intro",
         "label": "Onbehoorlijk bestuur — categorie-context",
-        "context": "[LEGAL_PLACEHOLDER]",
+        "context": "Artikel 2:248 BW regelt de aansprakelijkheid van bestuurders voor het tekort in faillissement bij kennelijk onbehoorlijk bestuur. Dit is een van de zwaarste vormen van bestuurdersaansprakelijkheid in het Nederlandse recht.\n\nDe juridische kern: indien het bestuur zijn taak kennelijk onbehoorlijk heeft vervuld, en aannemelijk is dat dit een belangrijke oorzaak van het faillissement is geweest, kan iedere bestuurder hoofdelijk aansprakelijk worden gesteld voor het bedrag van de schulden voor zover deze niet door vereffening van de overige baten kunnen worden voldaan.\n\nDefinitie kennelijk onbehoorlijk bestuur (vaste jurisprudentie Hoge Raad): er is sprake van kennelijk onbehoorlijk bestuur als geen redelijk denkend bestuurder onder dezelfde omstandigheden hetzelfde zou hebben gehandeld.\n\nPeriode: het kennelijk onbehoorlijk bestuur moet hebben plaatsgevonden binnen drie jaar voorafgaand aan het faillissement.\n\nBewijsvermoedens (art. 2:248 lid 2 BW): als de jaarrekening niet tijdig is gedeponeerd (art. 2:394 BW) of de administratie niet voldoet aan art. 2:10 BW, staat onbehoorlijk bestuur onweerlegbaar vast. Daarnaast wordt weerlegbaar vermoed dat dit onbehoorlijk bestuur een belangrijke oorzaak van het faillissement was.\n\nDisculpatie mogelijk (art. 2:248 lid 3 BW): een individuele bestuurder is niet aansprakelijk als hij bewijst dat de onbehoorlijke taakvervulling niet aan hem is te wijten en dat hij niet nalatig is geweest in het treffen van maatregelen om de gevolgen daarvan af te wenden.",
         "contentBrief": "Art. 2:248 BW — wat is kennelijk onbehoorlijk bestuur, deponeringsplicht jaarrekening, administratieplicht art. 2:10 BW, bewijsvermoeden bij niet-naleving. Multi-paragraph.",
         "suggestedLength": "long",
         "suggestedTone": "informational"
@@ -127,7 +127,7 @@
         "jaarrekening_niet_tijdig": {
           "id": "jaarrekening_niet_tijdig",
           "label": "Jaarrekening niet tijdig gedeponeerd (laatste 3 jaar)",
-          "context": "[LEGAL_PLACEHOLDER]",
+          "context": "Niet-tijdige deponering van de jaarrekening leidt tot een wettelijk bewijsvermoeden op grond van artikel 2:248 lid 2 jo. 2:394 BW.\n\nWettelijke termijn: de jaarrekening moet binnen twaalf maanden na afloop van het boekjaar zijn gedeponeerd bij de Kamer van Koophandel. Voor middelgrote en grote rechtspersonen geldt soms een uitstel-mogelijkheid van vijf maanden.\n\nGevolg bij niet-tijdige deponering:\n1. Onbehoorlijk bestuur staat onweerlegbaar vast (geen tegenbewijs mogelijk)\n2. Causaliteit tussen onbehoorlijk bestuur en faillissement wordt vermoed (wel weerlegbaar)\n\nDe bestuurder kan zich verdedigen door aannemelijk te maken dat het faillissement door externe factoren is veroorzaakt - zoals plotselinge marktverslechtering, verlies van een grote klant, of force majeure - en niet door de deponeringsachterstand zelf. Dit is een hoge bewijslast maar niet onmogelijk.\n\nBelangrijk: te-late deponering is een van de meest voorkomende grondslagen voor bestuurdersaansprakelijkheidsprocedures. Curatoren controleren dit standaard.",
           "contentBrief": "Niet-tijdige deponering = bewijsvermoeden onbehoorlijk bestuur. Korte multi-zin uitleg met verwijzing naar art. 2:394 BW.",
           "suggestedLength": "medium",
           "suggestedTone": "warning"
@@ -135,7 +135,7 @@
         "administratie_niet_op_orde": {
           "id": "administratie_niet_op_orde",
           "label": "Administratie niet op orde",
-          "context": "[LEGAL_PLACEHOLDER]",
+          "context": "Artikel 2:10 BW stelt dat het bestuur verplicht is om van de vermogenstoestand van de rechtspersoon en van alles betreffende de werkzaamheden, naar de eisen die voortvloeien uit deze werkzaamheden, op zodanige wijze een administratie te voeren dat te allen tijde de rechten en verplichtingen van de rechtspersoon kunnen worden gekend.\n\nPraktisch betekent dit: de administratie moet zodanig zijn dat een derde (bijvoorbeeld een curator) binnen redelijke tijd inzicht kan krijgen in de financiële situatie. Kernpunten:\n- Inkomende en uitgaande facturen zijn gestructureerd vastgelegd\n- Bankafschriften zijn compleet en geboekt\n- Crediteuren- en debiteurenadministratie is bijgehouden\n- Belangrijke overeenkomsten zijn vindbaar\n\nSchending van art. 2:10 BW leidt - net als niet-tijdige deponering - tot het bewijsvermoeden van art. 2:248 lid 2 BW: onbehoorlijk bestuur staat vast, causaliteit met faillissement wordt vermoed.\n\nHoge Raad heeft in vaste jurisprudentie geoordeeld dat de administratie niet perfect hoeft te zijn, maar wel een redelijk snel inzicht moet geven. Onvolledige boekhouding, ontbrekende bankafschriften of ondoorzichtige geldstromen vormen risico.",
           "contentBrief": "Art. 2:10 BW administratieplicht. Bewijsvermoeden bij niet-naleving.",
           "suggestedLength": "medium",
           "suggestedTone": "warning"
@@ -143,7 +143,7 @@
         "risicovolle_beslissing": {
           "id": "risicovolle_beslissing",
           "label": "Risicovolle/grote beslissing genomen",
-          "context": "[LEGAL_PLACEHOLDER]",
+          "context": "Niet elke risicovolle bedrijfsbeslissing kwalificeert als kennelijk onbehoorlijk bestuur. De norm is: zou een redelijk denkend bestuurder onder dezelfde omstandigheden anders hebben gehandeld?\n\nBeslissingen die in jurisprudentie als kennelijk onbehoorlijk zijn aangemerkt:\n- Doorgaan met een verlieslatende exploitatie zonder reëel uitzicht op verbetering\n- Aangaan van grote verplichtingen terwijl onvoldoende liquiditeit beschikbaar was\n- Beleggen van bedrijfsmiddelen in speculatieve activiteiten\n- Negeren van waarschuwingen van accountants, banken of adviseurs\n\nBelangrijke nuance: ondernemen impliceert risico nemen. Pas wanneer beslissingen op het moment van handelen evident onverantwoord waren - niet achteraf bezien - kan van onbehoorlijk bestuur worden gesproken. Documentatie van het besluitvormingsproces (overwegingen, raadpleging adviseurs, alternatieven gewogen) is cruciaal voor de verdediging.\n\nBespreek met advocaat: welke beslissingen kunnen door curator als kennelijk onbehoorlijk worden aangemerkt en welke onderbouwing van de toenmalige redelijkheid bestaat.",
           "contentBrief": "Wanneer een grote beslissing als onbehoorlijk kan kwalificeren. Niet elke risicovolle keuze is onbehoorlijk — context-afhankelijk. Paragraph.",
           "suggestedLength": "medium",
           "suggestedTone": "informational"
@@ -151,7 +151,7 @@
         "betaling_aan_zelf": {
           "id": "betaling_aan_zelf",
           "label": "Recente betaling aan zichzelf boven redelijk niveau",
-          "context": "[LEGAL_PLACEHOLDER]",
+          "context": "Recente betalingen aan de bestuurder boven een redelijk niveau dragen dubbel risico: zowel pauliana (art. 42-47 Fw) als kennelijk onbehoorlijk bestuur (art. 2:248 BW).\n\nHet basisprincipe: bestuurders mogen in beginsel zelf bepalen welke crediteuren in welke volgorde worden betaald, ook zichzelf voor verschuldigd loon of dividend. Dit verandert wanneer faillissement onontkoombaar wordt.\n\nVaste rechtspraak Hoge Raad: vanaf het moment dat duidelijk wordt dat een faillissement niet meer te voorkomen is, moet de bestuurder de wettelijke rangorde van schuldeisers volgen. Selectieve betaling aan zichzelf in deze fase kan onrechtmatig zijn.\n\nFactoren die curator beoordeelt:\n- Hoogte van uitkering ten opzichte van marktconform salaris\n- Verhouding tot openstaande crediteurenposities\n- Tijdstip uitkering ten opzichte van faillissementsdatum\n- Of de uitkering in verhouding stond tot daadwerkelijk geleverde arbeid\n- Of er documentatie is van overwegingen achter de uitkering\n\nRisicograadtabel praktijk:\n- Marktconform salaris dat al maanden zo loopt: laag risico\n- Verhoogde uitkering in laatste maanden: medium risico\n- Bonus of eenmalige uitkering vlak voor faillissement: hoog risico\n\nBespreek met advocaat: hoogte, frequentie en context van bestuurder-betalingen in laatste zes maanden voor faillissement.",
           "contentBrief": "Selectieve betaling aan bestuurder vlak voor faillissement — pauliana-risico EN onbehoorlijk-bestuur-risico. Paragraph, neutraal-feitelijk.",
           "suggestedLength": "medium",
           "suggestedTone": "warning"
@@ -165,7 +165,7 @@
       "intro": {
         "id": "pensioenpremies_intro",
         "label": "Pensioenpremies — categorie-context",
-        "context": "[LEGAL_PLACEHOLDER]",
+        "context": "Bestuurders zijn onder voorwaarden persoonlijk aansprakelijk voor niet-betaalde pensioenpremies van werknemers. De juridische basis ligt in artikel 23 Wet verplichte deelneming in een bedrijfstakpensioenfonds 2000 (Wet Bpf 2000) en vergelijkbare bepalingen in andere pensioenwetten.\n\nDe structuur lijkt op de belasting-aansprakelijkheid (art. 36 Invorderingswet 1990):\n- Bestuurder moet binnen 14 dagen na verschuldigdheid betalingsonmacht melden bij het pensioenfonds\n- Bij tijdige melding: pensioenfonds moet aantonen dat sprake was van kennelijk onbehoorlijk bestuur\n- Bij niet-tijdige melding: bewijsvermoeden dat de niet-betaling aan bestuurder is toe te rekenen, met dubbele bewijslast om dit te weerleggen\n\nAchterstallige pensioenpremies kunnen significante bedragen vertegenwoordigen, vooral bij bedrijven met veel werknemers of waar de achterstand al langer loopt. Pensioenfondsen zijn actief in het verhalen op bestuurders.\n\nBespreek met advocaat: welke pensioenfondsen zijn betrokken, of melding van betalingsonmacht is gedaan, en welke verdedigingsroutes openstaan.",
         "contentBrief": "Bestuurdersaansprakelijkheid voor pensioenpremies (art. 23 Wet verplichte deelneming Pensioenfonds, meldingsplicht). Paragraph.",
         "suggestedLength": "medium",
         "suggestedTone": "informational"
@@ -174,7 +174,7 @@
         "pensioen_achterstallig": {
           "id": "pensioen_achterstallig",
           "label": "Pensioenpremies achterstallig",
-          "context": "[LEGAL_PLACEHOLDER]",
+          "context": "Achterstallige pensioenpremies zonder tijdige melding van betalingsonmacht leiden tot vergelijkbare risico's als achterstallige belastingen.\n\nOp grond van art. 23 Wet Bpf 2000 geldt na niet-tijdige melding het bewijsvermoeden dat de niet-betaling aan de bestuurder is toe te rekenen. De bestuurder kan dit alleen weerleggen door dubbele bewijslast (vergelijkbaar met art. 36 IW 1990).\n\nPraktische punten:\n- Per pensioenfonds aparte meldingsplicht\n- Termijn van 14 dagen geldt vanaf moment dat betaling verschuldigd was\n- Pensioenfondsen werken vaak met automatische incasso; bij stornering is verschuldigdheid niet vervallen\n- Een werknemersaandeel dat van loon is ingehouden maar niet afgedragen heeft extra zware status (verduistering risico)\n\nInventariseer: welke pensioenfondsen zijn betrokken, wat is openstaand bedrag per fonds, is melding gedaan en wanneer.",
           "contentBrief": "Achterstallige premies + niet melden → vergelijkbare bewijsvermoeden-structuur als belasting. Paragraph.",
           "suggestedLength": "medium",
           "suggestedTone": "warning"
@@ -188,7 +188,7 @@
       "intro": {
         "id": "hoofdelijke_aansprakelijkheid_intro",
         "label": "Hoofdelijke aansprakelijkheid — categorie-context",
-        "context": "[LEGAL_PLACEHOLDER]",
+        "context": "Hoofdelijke aansprakelijkheid betekent dat meerdere partijen samen verantwoordelijk zijn voor dezelfde schuld, en dat de crediteur elke partij voor het geheel kan aanspreken. Dit is geregeld in art. 6:6 e.v. BW.\n\nIn ondernemers-context komt hoofdelijke aansprakelijkheid voor in:\n- Huurcontracten (vooral bij commercieel vastgoed)\n- Leasecontracten\n- Bankfinancieringen waarbij meerdere partijen tekenen\n- Leveranciers-overeenkomsten met meerdere afnemers\n- Garantstellingen tussen vennootschappen\n\nHet verschil met persoonlijke borgstelling: bij hoofdelijke aansprakelijkheid is de bestuurder of vennootschap rechtstreeks partij bij de overeenkomst, niet zekerheidsteller. De crediteur kan direct claimen zonder eerst de hoofdschuldenaar aan te spreken.\n\nPraktisch gevolg bij faillissement: als één partij failliet gaat, kunnen de andere hoofdelijk verbonden partijen voor de gehele schuld worden aangesproken. De faillissement-procedure beschermt alleen de gefailleerde partij, niet de andere hoofdelijke schuldenaren.\n\nBespreek met advocaat: welke hoofdelijke verbintenissen bestaan, wat is de totale exposure, en welke crediteuren waarschijnlijk actief gaan verhalen op andere partijen.",
         "contentBrief": "Wat is hoofdelijke aansprakelijkheid in contracten — leverancier kan elke partij voor het geheel aanspreken. Paragraph.",
         "suggestedLength": "medium",
         "suggestedTone": "informational"
@@ -197,7 +197,7 @@
         "hoofdelijk_aanwezig": {
           "id": "hoofdelijk_aanwezig",
           "label": "Hoofdelijke aansprakelijkheid afgegeven",
-          "context": "[LEGAL_PLACEHOLDER]",
+          "context": "De aanwezigheid van hoofdelijke aansprakelijkheid betekent direct privé-risico of risico voor andere vennootschappen waarin de bestuurder betrokken is.\n\nInventariseer per overeenkomst:\n- Wie zijn alle hoofdelijk verbonden partijen\n- Wat is het maximumbedrag waarvoor de aansprakelijkheid geldt\n- Welke partij wordt als eerste door crediteur aangesproken (in praktijk vaak de meest verhaalbare)\n- Bestaan er regresvorderingen tussen de partijen onderling\n\nStrategische punten:\n- Crediteuren spreken vaak de niet-gefailleerde partij aan, niet de boedel\n- Bij betaling door één partij ontstaat regres op de andere partijen (art. 6:10 BW), maar bij failliete medeschuldenaar is dat regres oninbaar\n- Onderhandeling met crediteur over afkoopsom kan effectiever zijn dan procedure\n\nBij meerdere vennootschappen in dezelfde groep: een doorstart-strategie moet rekening houden met deze hoofdelijke verbintenissen, anders volgen aansprakelijkheidsclaims richting nieuwe entiteit.",
           "contentBrief": "Aanwezigheid van hoofdelijke aansprakelijkheid = direct privé-risico. Paragraph.",
           "suggestedLength": "medium",
           "suggestedTone": "warning"
@@ -211,7 +211,7 @@
       "intro": {
         "id": "sociale_premies_uwv_intro",
         "label": "Sociale premies UWV — categorie-context",
-        "context": "[LEGAL_PLACEHOLDER]",
+        "context": "Bestuurders zijn onder voorwaarden persoonlijk aansprakelijk voor niet-afgedragen sociale premies (premies werknemersverzekeringen) op grond van artikel 60 Invorderingswet 1990, in samenhang met de werknemersverzekeringswetten (WW, WIA, ZW).\n\nDe structuur is grotendeels gelijk aan de belasting-aansprakelijkheid van art. 36 IW 1990:\n- Bestuurder moet binnen 14 dagen na uiterste betaaldatum betalingsonmacht melden bij UWV\n- Tijdige melding verschuift bewijslast naar UWV\n- Niet-tijdige melding leidt tot bewijsvermoeden van aansprakelijkheid\n- Dubbele bewijslast nodig om dit vermoeden te weerleggen\n\nWat onder deze aansprakelijkheid valt:\n- Werknemers-premies WW, WIA, ZW die door werkgever moeten worden afgedragen\n- Sectorpremies en gedifferentieerde premies\n- Sociale verzekeringspremies voor reguliere werknemers\n\nNiet onder deze aansprakelijkheid:\n- Werknemers-premies die op het loon zijn ingehouden vallen onder andere regels\n- Premies voor zelfstandigen (DGA buiten verzekeringsplicht)\n\nUWV is actief in verhaal op bestuurders en heeft eigen incasso-procedures.",
         "contentBrief": "Bestuurdersaansprakelijkheid voor sociale premies. Vergelijkbare structuur als belasting (meldingsplicht). Paragraph.",
         "suggestedLength": "medium",
         "suggestedTone": "informational"
@@ -220,7 +220,7 @@
         "sociale_premies_achterstallig": {
           "id": "sociale_premies_achterstallig",
           "label": "Sociale premies achterstallig",
-          "context": "[LEGAL_PLACEHOLDER]",
+          "context": "Achterstallige sociale premies leiden tot risico voor persoonlijke bestuurdersaansprakelijkheid via art. 60 Invorderingswet 1990.\n\nUWV is, samen met de Belastingdienst, vaak een van de eerste preferente crediteuren die actief verhaal zoekt na faillissement. Bestuurders worden standaard onderzocht op niet-afgedragen premies en de bijbehorende meldingsplicht.\n\nAandachtspunten:\n- Premies zijn per loontijdvak verschuldigd; per tijdvak telt de meldingstermijn afzonderlijk\n- Bij maandelijkse loonbetaling: 14 dagen na afloop van de maand\n- Bij vierwekelijkse: 14 dagen na afloop van de periode\n\nInventariseer: aantal werknemers in laatste 12 maanden, hoogte achterstand per loontijdvak, periode waarover achterstand bestaat.",
           "contentBrief": "Achterstallige UWV-premies — meldingsplicht en gevolgen. Paragraph.",
           "suggestedLength": "medium",
           "suggestedTone": "warning"
@@ -228,7 +228,7 @@
         "uwv_melding_niet_gedaan": {
           "id": "uwv_melding_niet_gedaan",
           "label": "Geen melding betalingsonmacht UWV",
-          "context": "[LEGAL_PLACEHOLDER]",
+          "context": "Het niet doen van melding betalingsonmacht bij UWV leidt - net als bij de Belastingdienst - tot een bewijsvermoeden dat de niet-betaling aan de bestuurder is toe te rekenen (art. 60 Invorderingswet 1990 jo. art. 36 IW 1990).\n\nDit bewijsvermoeden vraagt de zogenoemde dubbele bewijslast om te weerleggen:\n1. De bestuurder moet bewijzen dat het niet aan hem te wijten is dat geen melding is gedaan\n2. Daarnaast moet hij bewijzen dat de niet-betaling van de premies niet aan hem te wijten is\n\nIn jurisprudentie is dit een zeer hoge drempel. Verschoonbare omstandigheden zijn beperkt: ernstige ziekte, recent bestuurderschap zonder kennis van achterstanden, bewezen overdracht aan derde-administratie die heeft gefaald.\n\nWat dit niet betekent: automatische volledige aansprakelijkheid. Wat dit wel betekent: een sterk vermoeden dat in de meeste gevallen leidt tot persoonlijke aansprakelijkheid voor de achterstallige premies.\n\nOnmiddellijke acties:\n- Documenteer waarom melding niet of niet tijdig is gedaan\n- Verzamel bewijs van eventuele verschoonbare omstandigheden\n- Doe alsnog melding indien dit nog niet is gebeurd\n- Schakel insolventie-advocaat in voor strategie",
           "contentBrief": "Niet-melden bij UWV — bewijsvermoeden, vergelijkbaar met fiscus. Paragraph.",
           "suggestedLength": "long",
           "suggestedTone": "warning"
