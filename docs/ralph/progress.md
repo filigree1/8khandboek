@@ -80,4 +80,79 @@ Run command: `node --experimental-strip-types --test lib/tools/{waardeberekening
 
 ## Open questions logged
 
-See [questions.md](questions.md) — 7 items, none blocking. Highest-priority: chapter mapping for Pauliana (no obvious chapter), and whether `lib/config.ts:21` "Drie interactieve tools" feature copy should bump to "Zes".
+See [questions.md](questions.md) — chapter mapping for Pauliana en de `lib/config.ts:21` "Drie → Zes" copy-bump zijn resolved (zie items 1-2). Items 8-12 zijn gelogde deviations uit de avond-sessie hieronder.
+
+---
+
+## 2026-05-14 — Avond-sessie: P1-P3 takenlijst (Ralph mode)
+
+Tweede autonome sessie op deze branch — een 9-taken-lijst (P1 verplicht,
+P2/P3 optioneel) bovenop de drie tools van 13 mei. Alle 9 voltooid,
+self-review + commit per taak.
+
+### P1 — verplicht (4/4 done)
+
+- **P1.1** `decisions: tools 2-3 factor-presence model override` (`a89d5a2`)
+  — DECISIONS.md gereconcilieerd: V1 factor-presence / V2 advocaat-weging /
+  V3 risico-output. Validatie-pathway 1C, disclaimer tier 3 via LegalGate.
+- **P1.2** `voorwaarden: add tools-en-berekeningen section` (`b1a02da`)
+  — `/voorwaarden` sectie 8 toegevoegd, bestaande 8-10 doorgenummerd.
+- **P1.3** `beta: feedback widget for tools 2+3` (`56b932c`)
+  — `tool_feedback` tabel (migratie in `migrations-pending/`), feedback-
+  widget op result-pages, `/admin/feedback` dashboard met `requireAdmin()`.
+  Drie review-checks van Andre afgehandeld: ADMIN_EMAIL gedocumenteerd,
+  service-role client geïsoleerd achter `requireAdmin()`, `tool_feedback`
+  PII-scrub toegevoegd aan `/api/account/delete`.
+- **P1.4** `tools: result persistence with edit-history` (`4286e68`)
+  — auto-save op result-mount, `/tools/{slug}/historie` per tool, edit/
+  restore via `?restore={id}` + `initialInputs`-prop. `save.ts` uitgebreid
+  met list/get/delete. Migratie in `migrations-pending/`.
+
+### P2 — optioneel (2/2 done)
+
+- **P2.5** `tools-index: polish with grouping and search` (`8aa979c`)
+  — unified TOOLS-datamodel, Live/Beta/Binnenkort-groepering, zoekveld,
+  beta-pills op tools 2+3.
+- **P2.6** `tools: PDF export with @react-pdf/renderer` (`782b5fd`)
+  — server-side PDF via `/api/tools/[slug]/pdf`, 3 gebrande Document-
+  templates, client download-helper, stub-knoppen vervangen. `renderToBuffer`
+  buiten Next geverifieerd (`%PDF-` output). `@react-pdf/renderer@4.5.1`
+  toegevoegd.
+
+### P3 — laagste prioriteit (3/3 done, deels report-only)
+
+- **P3.7** `docs: git-cleanup approach for splitting commit 5fea8ec`
+  (`01ce015`) — `docs/git-cleanup.md`. Uitvoering uitgesteld naar Andre:
+  splitsen vereist `git rebase -i` (door tooling verboden) + history-
+  rewrite van 10 commits. Exacte command-sequence + vangnet gedocumenteerd.
+- **P3.8** `docs: stash-decision report for polish-pass-1 WIP` (`8f19e3b`)
+  — `docs/stash-decision.md`. ~5/13 stash-files al gecommit op ralph; de
+  rest is een samenhangende hoofdstuk-herstructurering. Report-only.
+- **P3.9** `docs: merge-plan polish-pass-1 -> main` (`9e9eeb8`)
+  — `docs/merge-plan.md`. Gemeten: polish-pass-1 → main is een pure
+  fast-forward (nul conflictrisico). ralph stamt af van polish-pass-1.
+  Planning-only.
+
+### Deviations gelogd (questions.md items 8-12)
+
+8. `tool_results` kolom-naming behouden (geen rename naar `_json`-variant).
+9. localStorage-fallback overgeslagen (tools zijn auth-gated, tak is dood).
+10. PDF gebruikt Helvetica i.p.v. Inter (remote-fontfetch is fragiel).
+11. PDF-route auth: 401 i.p.v. redirect (route handler, geen page).
+12. `5fea8ec`-split gedocumenteerd, niet uitgevoerd (tooling + risico).
+
+### Migraties (in `supabase/migrations-pending/`, Andre reviewt + deployt)
+
+- `20260513_tool_feedback.sql` — nieuwe tabel + RLS
+- `20260514_tool_results_persistence.sql` — ALTER TABLE, 4 nieuwe kolommen + index
+
+### Status einde sessie
+
+- tsc clean · `next build` clean · tests **47/47** passing
+- 9 commits toegevoegd: `a89d5a2` → `9e9eeb8` (+ deze session-end commit)
+- Branch `ralph-tools-1-2-3`, niet gepusht
+- Geen blockers. Niets aan `content/legal-factors/*.json` of
+  `content/_interviews/` aangeraakt (Andre's domein).
+- Openstaand voor Andre: 2 migraties reviewen + deployen, Plausible
+  configureren, 39 legal-placeholders invullen, en de drie docs-plannen
+  (git-cleanup / stash-decision / merge-plan) uitvoeren wanneer het uitkomt.
