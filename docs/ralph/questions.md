@@ -116,3 +116,34 @@ bovendien 10 commits history (hard te reverteren).
 Uitvoering ligt bij Andre — veiligste moment is vlak vóór de polish-pass-1
 merge. Branch is niet gepusht, dus het blijft een lokale operatie. Nul
 functioneel effect; puur cosmetische history-opschoning.
+
+## 13. P-Plus 1 — E2E: pricing-varianten /a /b /c bestaan niet — AFWIJKING
+
+De P-Plus-brief vroeg een E2E-test voor "visit /a /b /c, see different
+prices". Die routes bestaan niet in de codebase: er is één `/pricing`-pagina
+plus een pricing-sectie op de landing. Geen A/B-prijssysteem, geen
+varianten-routing, geen middleware-split.
+
+**Beslissing (Ralph mode):** `e2e/pricing.spec.ts` test de echte pagina's
+grondig (beide tiers, prijzen €297/€797, beide CTA's, chat-bundels, landing-
+sectie) plus een guard-test die documenteert dat `/a` `/b` `/c` 404'en. Commit-
+message blijft "e2e: pricing variants" conform de brief. Als er ooit echt
+varianten-routing bijkomt, faalt de guard-test bewust.
+
+## 14. P-Plus 1 — E2E: sessie-afhankelijke tests skippen zonder testaccount
+
+Auth-success, tools, legal-gate, admin-content, account-delete en tool-
+historie vereisen een ingelogde Supabase-sessie. Een testaccount aanmaken
+raakt de gedeelde Supabase-backend (externe-systeem-grens uit de permissie-
+regels) — daarom niet autonoom gedaan.
+
+**Beslissing (Ralph mode):** die specs zijn volledig geschreven (selectors
+afgeleid uit de echte componenten) maar gated achter `test.skip(!HAS_AUTH)`.
+Zonder `E2E_TEST_EMAIL`/`E2E_TEST_PASSWORD` skippen ze netjes — de suite is
+groen (25 passed, 12 skipped). Andre kan ze ontgrendelen door een testaccount
+(bevestigd, onboarding afgerond) in de omgeving te zetten — geen code-
+wijziging nodig. Zie `e2e/README.md`.
+
+**Kanttekening:** de 12 sessie-specs zijn nog niet tegen een echte sessie
+gedraaid. Bij het aanleveren van een testaccount kan er selector-bijstelling
+nodig zijn.
