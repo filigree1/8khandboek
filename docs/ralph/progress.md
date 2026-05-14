@@ -242,3 +242,36 @@ Geen regressie. Stand-by tot de legal-content er is. Daarna: `[LEGAL_PLACEHOLDER
 in `content/legal-factors/*.json` + de inline-placeholders in
 `waardeberekening-tool.tsx` vervangen, tsc + tests opnieuw, en de tool-pagina's
 visueel checken met de echte tekst. Geen nieuw werk tot dan.
+
+### 2026-05-14 ~16:30 — Legal content geïntegreerd (alle 41 slots)
+
+Andre leverde alle juridische teksten aan; volledig geïntegreerd. Vijf commits:
+
+- **Tool 3 belastingdienst** — 7 velden (intro + 6 factoren), art. 36 IW 1990
+- **Tool 3 rest** — 18 velden (preTool, postResult, borgstellingen,
+  onbehoorlijk bestuur, pensioenpremies, hoofdelijke aansprakelijkheid,
+  sociale premies UWV), art. 2:248 BW / 36+60 IW / 23 Wet Bpf / 6:6 BW
+- **Tool 2 pauliana** — 14 velden (gate, disclaimer, 4 factoren, 7 partij-
+  types), art. 42-47 Fw / 7 Fw / 43 Fw
+- **Tool 1 inline** — 2 placeholders in `waardeberekening-tool.tsx`
+  (IP-scope-note + Tier-2 disclaimer)
+- **docs** — nieuw `docs/legal-sources.md` (bronnen per tool/categorie) +
+  `legal-placeholders-needed.md` gemarkeerd FILLED
+
+JSON-velden gevuld via een /tmp-script (anker op unieke id/title,
+`JSON.stringify` voor escaping); `contentBrief`/`suggestedLength`/
+`suggestedTone` ongemoeid. Verificatie:
+
+- **content/ + inline placeholders:** nul `[LEGAL_PLACEHOLDER]` meer
+  (resterende grep-hits zijn de marker-constante + defensieve fallback-code +
+  docs — zie questions.md #19)
+- **tsc:** clean
+- **unit:** 47/47 pass
+- **E2E:** 33 passed · 3 skipped · 1 flaky (passt op retry) — exit 0
+- **visueel:** Playwright-screenshots van pauliana-gate + -disclaimer,
+  aansprakelijkheid-gate + belastingdienst-context, en de waardeberekening
+  Tier-2 disclaimer — alle tonen de echte tekst, geen fallback
+
+Status van alle teksten: **pending advocate review** (post-launch, binnen
+30 dagen). Bij launch staan ze live achter de Tier-3 disclaimer + verplichte
+checkbox. `/admin/legal-review` toont nu 0 openstaande slots.

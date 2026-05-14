@@ -233,3 +233,39 @@ Supabase — af en toe een cookie-race. `ensureAuth()` verifieert de sessie +
 herprobeert één keer, en `retries: 2` vangt de rest. Suite is groen (exit 0).
 Het storageState-patroon (één login, cookie hergebruiken) zou dit volledig
 wegnemen — losse v1.1-verbetering, zie `e2e/README.md`.
+
+## 19. Legal content integratie — alle 41 slots ingevuld, grep niet nul (verklaard)
+
+Andre leverde op 2026-05-14 ~16:30 alle juridische teksten aan. Geïntegreerd:
+- `content/legal-factors/aansprakelijkheid.json` — 25 velden (7 belastingdienst + 18 rest)
+- `content/legal-factors/pauliana.json` — 14 velden
+- `app/(portal)/tools/waardeberekening/waardeberekening-tool.tsx` — 2 inline placeholders
+- `docs/legal-sources.md` — nieuw, bronnen per tool/categorie
+- `docs/ralph/legal-placeholders-needed.md` — alle gemarkeerd FILLED
+
+JSON-velden gevuld via een /tmp-script dat ankerde op unieke `id`/`title`-
+waarden en `JSON.stringify` gebruikte voor correcte escaping. `contentBrief`/
+`suggestedLength`/`suggestedTone` ongemoeid gelaten. JSON na elke stap
+gevalideerd.
+
+**`grep -r "LEGAL_PLACEHOLDER"` is bewust niet nul** — de resterende
+voorkomens zijn géén oningevulde content:
+- `lib/tools/legal-factors.ts` — definitie van de `LEGAL_PLACEHOLDER_MARKER`-
+  constante zelf.
+- `components/portal/legal-gate.tsx`, `lib/admin/legal-audit.ts`,
+  `lib/tools/{pauliana,aansprakelijkheid,waardeberekening}.ts` — defensieve
+  logica die de marker detecteert en op een neutrale fallback terugvalt.
+- `app/(portal)/tools/{pauliana-scanner,aansprakelijkheid-check}/*-tool.tsx`
+  — een `{/* [LEGAL_PLACEHOLDER ref: ... */}`-comment + een
+  `.includes("LEGAL_PLACEHOLDER")`-check die nu (JSON gevuld) altijd de
+  echte tekst kiest. Bewust niet aangeraakt: de brief scope'te de edit op
+  3 bestanden, en de fallback blijft nuttig mocht een advocaat-review later
+  een veld terugzetten.
+- `app/admin/legal-review/page.tsx` + `docs/**` — referenties naar de marker.
+
+`content/legal-factors/*.json` en de inline component-placeholders bevatten
+**nul** `[LEGAL_PLACEHOLDER]` meer. Visueel geverifieerd via Playwright-
+screenshots: gates, factor-context en disclaimers tonen de echte tekst.
+
+Status van alle teksten: **pending advocate review** (post-launch, binnen
+30 dagen — zie `docs/legal-sources.md`).
