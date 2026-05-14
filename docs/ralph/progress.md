@@ -170,3 +170,46 @@ Script installation" slaagt pas ná een productie-deploy — de component
 rendert bewust `null` in dev. Optional measurements (outbound links /
 file downloads / form submissions) zitten al in het gegenereerde script;
 laten aangevinkt. Volgorde: deploy → daarna verifiëren.
+
+### 2026-05-14 — P-Plus sessie: E2E-suite, email-polish, admin-dashboards
+
+Drie taakgroepen uit de P-Plus-brief afgerond. tsc clean · 17 commits.
+
+**P-Plus 1 — E2E-suite (Playwright).** Playwright als dev-dependency, config
+draait tegen een eigen `next dev` op poort 3100. Acht spec-groepen in `e2e/`:
+auth, pricing, checkout, tools, legal-gate, admin, account-delete, tool-
+history. Suite is groen: **25 passed, 12 skipped**. De 12 skips zijn sessie-
+afhankelijke specs die netjes overslaan zonder `E2E_TEST_EMAIL`/`PASSWORD`
+(volledig geschreven, ontgrendelen = creds zetten, geen code-wijziging).
+Afwijkingen: pricing-varianten `/a/b/c` bestaan niet (test de echte
+`/pricing`); session-tests niet tegen een live sessie gedraaid. Zie
+questions.md #13–14.
+
+**P-Plus 2 — email-templates.** `lib/resend/templates.ts` herwerkt met de
+platform-tokens (darker #0F0F14 / cream #F5EDE3 / terracotta #A0392E),
+volwaardige plain-text fallbacks, uitschrijf-regel op de nieuwsbrief-mail.
+Twee nieuwe templates: `accountDeletedEmail`, `feedbackAcknowledgmentEmail`.
+Drie nog niet-gekoppelde templates aangesloten (receipt → Stripe-webhook,
+account-deleted → delete-route, feedback-ack → `submitToolFeedback`), alle
+best-effort. Nieuw: `/admin/email-preview` rendert alle zes templates met
+dummy-data in iframes. Domein/DNS niet aangeraakt. Zie questions.md #15.
+
+**P-Plus 3 — admin-dashboards.** Gedeelde `/admin`-navigatie (`layout.tsx`)
++ vier pagina's: `/admin/dashboard` (dagelijkse KPI's + laatste 10 events),
+`/admin/users` (lijst met filters + zoek, plus detail-view per gebruiker),
+`/admin/tools-usage` (voltooide runs per tool), `/admin/legal-review`
+(audit van 41 legal-slots in de JSON-configs, 39 nog op placeholder).
+Metrics die het schema niet ondersteunt (MRR, PDF-downloads, last login,
+started/completion-rate) tonen eerlijk "—" met toelichting i.p.v.
+fabricage. De "markeer als beoordeeld"-knop is uitgesteld (vereist nieuwe
+DB-tabel). Zie questions.md #16–17.
+
+**Status:** tsc clean · E2E 25/25 (12 skip) · unit **47/47** · `next dev`
+clean. Branch `ralph-tools-1-2-3`, niet gepusht. Niets aan
+`content/legal-factors/*.json` of `content/_interviews/` aangeraakt.
+
+**Openstaand voor Andre:** (1) testaccount-creds zetten om de 12 sessie-E2E
+te ontgrendelen; (2) de twee pending migraties deployen — tools-usage en
+feedback-stats blijven anders deels leeg; (3) akkoord op een
+`legal_review_status`-tabel als je de interactieve review-tracking wilt;
+(4) de 39 legal-placeholders invullen (nu zichtbaar op `/admin/legal-review`).

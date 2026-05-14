@@ -147,3 +147,59 @@ wijziging nodig. Zie `e2e/README.md`.
 **Kanttekening:** de 12 sessie-specs zijn nog niet tegen een echte sessie
 gedraaid. Bij het aanleveren van een testaccount kan er selector-bijstelling
 nodig zijn.
+
+## 15. P-Plus 2 — email: drie templates aan trigger-punten gekoppeld
+
+De brief vroeg om template-polish; de "triggered after..."-omschrijvingen
+beschreven wanneer elke mail hoort te vuren. `welcomeEmail` en
+`passwordResetEmail` waren al gekoppeld. De andere drie heb ik aangesloten:
+ontvangstbevestiging in de Stripe-webhook, GDPR-bevestiging in de
+account-delete route, feedback-bevestiging in `submitToolFeedback`. Alle
+drie best-effort (try/catch) — identiek aan het bestaande patroon bij
+`welcomeEmail`. Domein/DNS niet aangeraakt, conform de brief.
+
+Commit-granulariteit: de brief schetste vijf losse "email: ..."-commits per
+template, maar alle templates leven in één bestand (`templates.ts`). Logisch
+gegroepeerd in drie commits (templates / wiring / preview-page) i.p.v. een
+kunstmatige split.
+
+## 16. P-Plus 3 — admin: schema dekt niet alle gevraagde metrics — AFWIJKING
+
+De brief vroeg om KPI's die het huidige schema niet ondersteunt. Per geval:
+
+- **MRR** → vervangen door "Omzet vandaag" / "Totaal betaald". Het product is
+  een eenmalige aankoop (`purchases`, levenslange toegang), geen abonnement —
+  MRR bestaat niet als concept.
+- **PDF-downloads** → niet getrackt in de DB (alleen client-side Plausible).
+  Toont "—" met toelichting i.p.v. een verzonnen getal.
+- **Last login** → er is geen `last_login`-kolom. Vervangen door "laatste
+  activiteit" (proxy uit `tool_results` + `profiles.updated_at`).
+- **Active users (7d)** → proxy: distinct user_id met activiteit in
+  `tool_results` / `chapter_progress` / `chat_messages`.
+- **Started count / completion rate / factor-expand rate** (tools-usage) →
+  vereisen een start-/expand-event dat nergens wordt vastgelegd. Tools-usage
+  toont alleen wat wél bestaat: voltooide runs (30d/90d/totaal), unieke
+  gebruikers, gem. runs/gebruiker. De rest staat expliciet als "niet
+  beschikbaar" genoteerd.
+- **User status active/cancelled/trial** → geen subscription-state in het
+  schema. Afgeleid: tier gezet = actief, tier null = geen toegang, refunded
+  purchase = gerestitueerd.
+
+**Beslissing (Ralph mode):** bouwen wat het schema ondersteunt, ontbrekende
+metrics eerlijk als "—"/"niet getrackt" tonen met een toelichting i.p.v.
+fabriceren. Volledige event-tracking is v1.1-werk.
+
+## 17. P-Plus 3 — legal-review: "markeer als beoordeeld" uitgesteld
+
+De brief vroeg een knop die per legal-slot een review-timestamp + reviewer
+zet. Dat vereist een nieuwe DB-tabel. Een tabel toevoegen aan
+`supabase/migrations/` is volgens de permissie-regels een stop-en-vraag-actie,
+en een actie wiren tegen een tabel die nog niet bestaat levert dode code op.
+
+**Beslissing (Ralph mode):** `/admin/legal-review` is een read-only audit —
+het loopt alle `body`/`context`/`acceptLabel`-velden in
+`content/legal-factors/*.json` door (41 slots, 39 nog op `[LEGAL_PLACEHOLDER]`,
+matcht het bekende getal) en toont per slot status + content-brief + lengte/
+toon. Dat is de actionable kern: het laat exact zien wat vóór launch af moet.
+De interactieve review-tracking (incl. de bijbehorende migratie) is een nette
+v1.1-uitbreiding zodra je akkoord geeft op een nieuwe tabel.
