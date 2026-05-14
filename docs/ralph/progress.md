@@ -213,3 +213,32 @@ te ontgrendelen; (2) de twee pending migraties deployen — tools-usage en
 feedback-stats blijven anders deels leeg; (3) akkoord op een
 `legal_review_status`-tabel als je de interactieve review-tracking wilt;
 (4) de 39 legal-placeholders invullen (nu zichtbaar op `/admin/legal-review`).
+
+### 2026-05-14 — Naloop: E2E-testaccount aangesloten
+
+Andre leverde het E2E-testaccount aan. Rechtgezet (commit `eb1549d`):
+creds verplaatst van `.env.local.example` (git-tracked) naar `.env.local`;
+`playwright.config.ts` laadt `.env.local` nu zelf in; ontbrekende
+`profiles`-rij voor het testaccount aangemaakt via service-role (zonder die
+rij kaatst elke beschermde route naar `/login`). Vier sessie-spec-selectors
+bijgesteld na de eerste live run. Zie questions.md #18.
+
+**Sessie-E2E draait nu echt mee.** Volledige suite: **33 passed, 3 skipped**
+(admin-content vereist aparte admin-creds; twee restore-tests skippen zonder
+historie-data). Eén test (`legal-gate › blokkeert de tool`) is af en toe
+flaky door een remote-Supabase cookie-race — `retries: 2` vangt dat, suite
+exit 0.
+
+### 2026-05-14 16:00 — Verificatie-run (stand-by voor legal content)
+
+Legal-content-levering door Andre uitgesteld naar ~16:30. Regressie-check
+gedraaid op de huidige build, alles groen:
+
+- **E2E:** 33 passed · 3 skipped · 1 flaky (legal-gate, slaagt op retry) — exit 0
+- **tsc:** clean
+- **unit:** 47/47 pass
+
+Geen regressie. Stand-by tot de legal-content er is. Daarna: `[LEGAL_PLACEHOLDER]`
+in `content/legal-factors/*.json` + de inline-placeholders in
+`waardeberekening-tool.tsx` vervangen, tsc + tests opnieuw, en de tool-pagina's
+visueel checken met de echte tekst. Geen nieuw werk tot dan.
