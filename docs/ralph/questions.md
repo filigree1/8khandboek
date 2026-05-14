@@ -103,3 +103,16 @@ De PDF-API (`/api/tools/[slug]/pdf`) is een route handler, geen page.
 veroorzaakt. De route gebruikt daarom `getProfile()` direct en geeft een
 nette `401` terug als er geen sessie is. Functioneel identiek (alleen
 ingelogde users), maar correct voor het route-handler-pad.
+
+## 12. P3.7 — commit-split 5fea8ec: gedocumenteerd, niet uitgevoerd
+
+Splitsen van `5fea8ec` (10 commits diep) vereist `git rebase -i` — een flag
+die de Ralph-agent niet mag draaien — of de scripted `GIT_SEQUENCE_EDITOR`-
+variant, die hetzelfde is en breekbaar om blind te draaien. Het herschrijft
+bovendien 10 commits history (hard te reverteren).
+
+**Beslissing (Ralph mode):** documentatie-deliverable geleverd in
+`docs/git-cleanup.md` met de exacte command-sequence + vangnet + verificatie.
+Uitvoering ligt bij Andre — veiligste moment is vlak vóór de polish-pass-1
+merge. Branch is niet gepusht, dus het blijft een lokale operatie. Nul
+functioneel effect; puur cosmetische history-opschoning.
